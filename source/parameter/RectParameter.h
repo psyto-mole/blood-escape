@@ -54,12 +54,17 @@
 #define PlayerInteractRextHeight	32	// プライヤーのインタラクト判定の高さ
 
 /* +++ プレイヤーUI +++ */
-#define PlayerHPBarCenterY		(GameWindowHeight - 100)							// プレイヤーのHPバーの中心のY座標
-#define PlayerHPBarHeight		50													// プレイヤーのHPバーの高さ
-#define PlayerHPBarUpperLeftX	(GameWindowWidth / 2)								// プレイヤーのHPバーの左上のX座標
-#define PlayerHPBarUpperLeftY	(PlayerHPBarCenterY - PlayerHPBarHeight / 2)		// プレイヤーのHPバーの左上のY座標
-#define PlayerHPBarLowerRightY	(PlayerHPBarCenterY + PlayerHPBarHeight / 2 + 1)	// プレイヤーのHPバーの右下Yの座標
+#define PlayerHPBarCenterX	(GameWindowWidth / 2 + 500)		// プレイヤーのHPバーの中心のX座標
+#define PlayerHPBarCenterY	200								// プレイヤーのHPバーの中心のY座標
 
+#define PlayerHPBarFrameWidth	504		// プレイヤーのHPバーの外枠の幅
+#define PlayerHPBarFrameHeight	54		// プレイヤーのHPバーの外枠の高さ
+
+#define PlayerHPBarInsideWidth			(PlayerHPBarFrameWidth - 4)								// プレイヤーのHPバーの内側の幅(初期値)
+#define PlayerHPBarInsideHeight			(PlayerHPBarFrameHeight - 4)							// プレイヤーのHPバーの内側の高さ
+#define PlayerHPBarInsideUpperLeftX		(PlayerHPBarCenterX - PlayerHPBarInsideWidth / 2)		// プレイヤーのHPバーの内側の左上のX座標
+#define PlayerHPBarInsideUpperLeftY		(PlayerHPBarCenterY - PlayerHPBarInsideHeight / 2)		// プレイヤーのHPバーの内側の左上のY座標
+#define PlayerHPBarInsideLowerRightY	(PlayerHPBarCenterY + PlayerHPBarInsideHeight / 2)		// プレイヤーのHPバーの内側の右下のY座標
 
 /* === ゲームオーバーシーン === */
 #define GameOverOptionWidth		500
