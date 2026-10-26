@@ -42,7 +42,7 @@ int Player::Init(POINT startPosition)
 
 	isBleeding = false;
 
-	//bleedingElapseFrame = BleedingInterval;		// 出血状態になった際にすぐにダメージを受けるように経過時間を設定
+	bleedingElapseFrame = BleedingInterval;		// 出血状態になった際にすぐにダメージを受けるように経過時間を設定
 
 	inputVector = 5;			// 入力方向を5(ニュートラル)に設定
 	pastFacingDirection = 5;	// プレイヤーが前に向いていた向きを5に設定
@@ -252,18 +252,18 @@ void Player::ProcessBleeding()
 {
 	if (isBleeding)		// 出血状態なら
 	{
-		//if (bleedingElapseFrame >= BleedingInterval)		// 経過時間が出血の間隔以上となったら
-		//{
+		if (bleedingElapseFrame >= BleedingInterval)		// 経過時間が出血の間隔以上となったら
+		{
 			Calc_HP(1, TRUE);	// 1のスリップダメージを受ける
 
-			//bleedingElapseFrame = 0;	// 出血の経過時間をリセット
+			bleedingElapseFrame = 0;	// 出血の経過時間をリセット
 
 			Sound_Play(SE_Bleeding);	// 出血のSEを再生
-		//}
-		//else
-		//{
-		//	bleedingElapseFrame++;	// 出血の経過時間を加算
-		//}
+		}
+		else
+		{
+			bleedingElapseFrame++;	// 出血の経過時間を加算
+		}
 	}
 
 	return;
@@ -282,7 +282,7 @@ void Player::SetBleedingFalse()
 {
 	isBleeding = false;		// 出血状態にする
 
-	//bleedingElapseFrame = BleedingInterval;		// 出血の経過時間を初期値に戻す
+	bleedingElapseFrame = BleedingInterval;		// 出血の経過時間を初期値に戻す
 
 	return;
 }
@@ -318,10 +318,6 @@ bool Player::IsGameOver()
 {
 	if (hp <= 0)	// HPが0以下なら
 	{
-		// ゲームオーバーの演出
-
-		//SE_Play()
-
 		return true;	// true(ゲームオーバー)を返す
 	}
 
