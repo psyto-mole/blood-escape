@@ -89,7 +89,7 @@ void TutorialScene::Draw()
 /* --- チュートリアルシーンの終了メソッド --- */
 void TutorialScene::End()
 {
-    //gameMasterObject.End();     // ゲームマスターオブジェクトの終了メソッドを実行
+    gameMasterObject.End();     // ゲームマスターオブジェクトの終了メソッドを実行
 
     Sound_Stop(&BGM_Tutorial);  // チュートリアル画面のBGMの再生を停止
 
