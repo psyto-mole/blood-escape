@@ -36,7 +36,7 @@ public:
 	int Init(POINT startPosition) override;									// プレイヤーの初期化メソッド
 	void Update(Map* mapManager, GimmickManager* gimmickManager) override;	// プレイヤーの更新メソッド
 	void Draw() override;													// プレイヤーの描画メソッド
-	//void End() override;													// プレイヤーの終了メソッド
+	void End() override;													// プレイヤーの終了メソッド
 
 	void MovePlayer(Map* mapManager, GimmickManager* gimmickManager);	// プレイヤーの移動メソッド
 

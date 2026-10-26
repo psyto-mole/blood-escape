@@ -139,20 +139,20 @@ void Player::Draw()
 }
 
 /* --- プレイヤーの終了メソッド --- */
-//void Player::End()
-//{
-//	for (int i = 0; i < PlayerAnimationDivNum; i++)
-//	{
-//		if (playerAnimation[i] != -1)
-//		{
-//			DeleteGraph(playerAnimation[i]);
-//		}
-//	}
-//
-//	playerUI.End();		// プレイヤーのUIの終了メソッドを実行
-//
-//	return;
-//}
+void Player::End()
+{
+	for (int i = 0; i < PlayerAnimationDivNum; i++)
+	{
+		if (playerAnimation[i] != -1)
+		{
+			DeleteGraph(playerAnimation[i]);
+		}
+	}
+
+	playerUI.End();		// プレイヤーのUIの終了メソッドを実行
+
+	return;
+}
 
 /* --- プレイヤーの移動メソッド --- */
 void Player::MovePlayer(Map* mapManager, GimmickManager* gimmickManager)
