@@ -186,6 +186,8 @@ void StageScene::Draw()
 /* --- ステージの終了メソッド --- */
 void StageScene::End()
 {
+    playerObject.End();     // プレイヤーオブジェクトの終了処理
+
     Sound_Stop(&BGM_Stage);  // ステージのBGMの再生を停止
 
     return;
