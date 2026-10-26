@@ -11,7 +11,7 @@ class GimmickManager;
 
 
 #define PlayerMaxHP	500		// プレイヤーの最大HP
-#define PlayerSpeed	5		// プレイヤーの移動速度
+#define PlayerSpeed	3		// プレイヤーの移動速度
 
 #define DamageOfSelfHarm	10	// 自傷のダメージ
 #define BleedingInterval	10	// 出血ダメージの間隔
