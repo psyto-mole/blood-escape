@@ -46,6 +46,7 @@
 #define GameMasterAnimationSizeY	48
 
 
+/* === プレイヤー === */
 /* +++ プレイヤーのアニメーション +++ */
 #define PlayerAnimationPath		".\\image\\Player_96x96.png"
 #define PlayerAnimationDivX		3
@@ -53,6 +54,9 @@
 #define PlayerAnimationDivNum	9
 #define PlayerAnimationSizeX	32
 #define PlayerAnimationSizeY	32
+
+/* +++ プレイヤーのUI +++ */
+#define PathOfBleedingUI	".\\image\\Bleeding_32x32.png"
 
 
 /* === メニューで使用する画像 === */
