@@ -3,13 +3,14 @@
 
 #include "DxLib.h"
 #include "Character.h"
+#include "PlayerUI.h"
 #include "Image.h"
 
 class Map;
 class GimmickManager;
 
 
-#define PlayerMaxHP	100		// プレイヤーの最大HP
+#define PlayerMaxHP	500		// プレイヤーの最大HP
 #define PlayerSpeed	5		// プレイヤーの移動速度
 
 #define DamageOfSelfHarm	10	// 自傷のダメージ
@@ -25,17 +26,17 @@ protected:
 
 	bool isBleeding;	// 出血状態
 
-	RECT maxHPBar;	// 最大HPバーの矩形
-	RECT hpBar;		// HPバーの矩形
-
 	RECT interactCollider;	// インタラクトの判定
+
+	PlayerUI playerUI;	// プレイヤーキャラクターのUI
 
 public:
 	Player();	// コンストラクタ
 
-	int Init(POINT startPosition) override;		// プレイヤーの初期化メソッド
+	int Init(POINT startPosition) override;									// プレイヤーの初期化メソッド
 	void Update(Map* mapManager, GimmickManager* gimmickManager) override;	// プレイヤーの更新メソッド
-	void Draw() override;		// プレイヤーの描画メソッド
+	void Draw() override;													// プレイヤーの描画メソッド
+	//void End() override;													// プレイヤーの終了メソッド
 
 	void MovePlayer(Map* mapManager, GimmickManager* gimmickManager);	// プレイヤーの移動メソッド
 
@@ -57,6 +58,4 @@ private:
 
 	RECT GenerateInteractCollision();	// プレイヤーのインタラクト判定の生成メソッド
 	void DrawInteractCollision();		// プレイヤーのインタラクト判定の描画メソッド
-
-	void DrawPlayerUI();	// プレイヤーのUIの描画メソッド
 };

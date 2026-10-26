@@ -22,9 +22,6 @@ Player::Player()
 	hp = maxHP;				// HPを最大HPに設定
 	speed = PlayerSpeed;	// 移動速度を初期化
 
-	maxHPBar = GetRect(PlayerHPBarUpperLeftX, PlayerHPBarUpperLeftY, PlayerHPBarUpperLeftX + maxHP + 1, PlayerHPBarLowerRightY);
-	hpBar = GetRect(PlayerHPBarUpperLeftX, PlayerHPBarUpperLeftY, PlayerHPBarUpperLeftX + hp + 1, PlayerHPBarLowerRightY);
-
 	isBleeding = false;
 
 	inputVector = 5;			// 入力方向を5(ニュートラル)に設定
@@ -42,9 +39,6 @@ int Player::Init(POINT startPosition)
 {
 	hp = maxHP;
 	speed = PlayerSpeed;
-
-	maxHPBar = GetRect(PlayerHPBarUpperLeftX, PlayerHPBarUpperLeftY, PlayerHPBarUpperLeftX + maxHP + 1, PlayerHPBarLowerRightY);
-	hpBar = GetRect(PlayerHPBarUpperLeftX, PlayerHPBarUpperLeftY, PlayerHPBarUpperLeftX + hp + 1, PlayerHPBarLowerRightY);
 
 	isBleeding = false;
 
@@ -65,6 +59,11 @@ int Player::Init(POINT startPosition)
 			MB_OK
 		);
 
+		return -1;	// -1を返す(初期化失敗)
+	}
+
+	if (playerUI.Init(maxHP) == -1)		// プレイヤーのUIの初期化に失敗したら
+	{
 		return -1;	// -1を返す(初期化失敗)
 	}
 
@@ -112,7 +111,7 @@ void Player::Update(Map* mapManager, GimmickManager* gimmickManager)
 
 	ProcessBleeding();	// 出血の処理を行う
 
-	hpBar = GetRect(PlayerHPBarUpperLeftX, PlayerHPBarUpperLeftY, PlayerHPBarUpperLeftX + hp + 1, PlayerHPBarLowerRightY);	// HPバーのサイズを再定義
+	playerUI.Update(hp);	// プレイヤーのUIを更新
 
 	return;
 }
@@ -129,7 +128,7 @@ void Player::Draw()
 
 	DrawInteractCollision();	// インタラクトの判定を描画
 
-	DrawPlayerUI();
+	playerUI.Draw(isBleeding);	// プレイヤーのUIを描画
 
 	if (GameDebug >= 2)
 	{
@@ -138,6 +137,22 @@ void Player::Draw()
 
 	return;
 }
+
+/* --- プレイヤーの終了メソッド --- */
+//void Player::End()
+//{
+//	for (int i = 0; i < PlayerAnimationDivNum; i++)
+//	{
+//		if (playerAnimation[i] != -1)
+//		{
+//			DeleteGraph(playerAnimation[i]);
+//		}
+//	}
+//
+//	playerUI.End();		// プレイヤーのUIの終了メソッドを実行
+//
+//	return;
+//}
 
 /* --- プレイヤーの移動メソッド --- */
 void Player::MovePlayer(Map* mapManager, GimmickManager* gimmickManager)
@@ -455,19 +470,5 @@ void Player::DrawInteractCollision()
 {
 	DrawRect(interactCollider, Color_LightGreen, false, 1);		// インタラクト判定を緑の枠で描画
 	
-	return;
-}
-
-/* --- プレイヤーのUIの描画メソッド-- - */
-void Player::DrawPlayerUI()
-{
-	DrawFormatStringToHandleAlign(							// 「HP/最大HP」を描画
-		PlayerHPBarUpperLeftX - 50, PlayerHPBarCenterY,
-		FAlign_AllCenter, Color_White, KHDot_30_1,
-		"%d/%d", hp, maxHP
-	);
-	DrawRect(maxHPBar, Color_Purple, true, 1);	// 最大HPを描画
-	DrawRect(hpBar, Color_Red, true, 1);		// HPを描画
-
 	return;
 }
