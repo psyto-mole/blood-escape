@@ -17,7 +17,8 @@ public:
 	PlayerUI();		// コンストラクタ
 	~PlayerUI();	// デストラクタ
 
-	int Init();		// プレイヤーキャラクターのUIの初期化メソッド
-	void Update();	// プレイヤーキャラクターのUIの更新メソッド
-	void Draw();	// プレイヤーキャラクターのUIの描画ソッド
+	int Init(int maxHP);			// プレイヤーキャラクターのUIの初期化メソッド
+	void Update(int nowHP);			// プレイヤーキャラクターのUIの更新メソッド
+	void Draw(bool isBleeding);		// プレイヤーキャラクターのUIの描画ソッド
+	void End();						// プライヤーキャラクターのUIの終了メソッド
 };
