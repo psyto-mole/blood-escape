@@ -64,6 +64,20 @@ void GameMaster::Draw()
 	return;
 }
 
+/* --- ゲームマスターの終了メソッド --- */
+void GameMaster::End()
+{
+	for (int i = 0; i < GameMasterAnimationDivNum;i++)
+	{
+		if (animationHandle[i] != -1)	// アニメーション画像が破棄されていなければ
+		{
+			DeleteGraph(animationHandle[i]);	// 画像ハンドルを破棄
+		}
+	}
+
+	return;
+}
+
 /* --- 描画する画像を指定するメソッド --- */
 void GameMaster::SetDrawImage(int imageIndexNumber)
 {
