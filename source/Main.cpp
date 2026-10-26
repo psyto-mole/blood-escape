@@ -23,14 +23,14 @@ void Game_End(SceneManager* );		// ゲームの終了処理を行う関数
 
 int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
-	SetOutApplicationLogValidFlag(false);						// Log.txtの出力の拒否
-	ChangeWindowMode(true);										// ウィンドウモードに設定
-	SetGraphMode(GameWindowWidth, GameWindowHeight, GameColor);	// 解像度の設定
-	SetWindowSize(GameWindowWidth, GameWindowHeight);			// ウィンドウサイズの設定
+	SetOutApplicationLogValidFlag(false);							// Log.txtの出力の拒否
+	ChangeWindowMode(true);											// ウィンドウモードに設定
+	SetGraphMode(GameWindowWidth, GameWindowHeight, GameColor);		// 解像度の設定
+	SetWindowSize(GameWindowWidth, GameWindowHeight);				// ウィンドウサイズの設定
 	SetMainWindowText(StringGameTitle);								// ウィンドウのタイトル
-	SetBackgroundColor(0, 0, 0);								// ウィンドウの背景色
-	SetWaitVSyncFlag(true);										// 垂直同期の設定
-	SetAlwaysRunFlag(true);										// 非アクティブでもゲーム実行
+	SetBackgroundColor(0, 0, 0);									// ウィンドウの背景色
+	SetWaitVSyncFlag(true);											// 垂直同期の設定
+	SetAlwaysRunFlag(true);											// 非アクティブでもゲーム実行
 
 
 	SceneManager sceneManager;

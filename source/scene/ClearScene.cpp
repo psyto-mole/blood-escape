@@ -76,7 +76,7 @@ void ClearScene::Draw()
 /* --- クリアシーンの終了メソッド --- */
 void ClearScene::End()
 {
-	//gameMasterObject.End();		// ゲームマスターオブジェクトの終了メソッドを実行
+	gameMasterObject.End();		// ゲームマスターオブジェクトの終了メソッドを実行
 
 	Sound_Stop(&BGM_Clear);		// クリア画面のBGMの再生を停止
 
