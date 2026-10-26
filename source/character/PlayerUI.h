@@ -8,17 +8,17 @@
 class PlayerUI
 {
 private:
-	int bleedingUIImage;	// 出血状態のUIの画像ハンドル
+	int bleedingIcon;	// 出血状態のアイコンの画像ハンドル
 
-	RECT maxHPBar;	// 最大HPバーの矩形
-	RECT hpBar;		// HPバーの矩形
+	RECT hpBarFrame;		// HPバーの外枠
+	RECT hpBarInside;		// HPバーの内側
 
 public:
 	PlayerUI();		// コンストラクタ
 	~PlayerUI();	// デストラクタ
 
-	int Init(int maxHP);			// プレイヤーキャラクターのUIの初期化メソッド
-	void Update(int nowHP);			// プレイヤーキャラクターのUIの更新メソッド
-	void Draw(bool isBleeding);		// プレイヤーキャラクターのUIの描画ソッド
-	void End();						// プライヤーキャラクターのUIの終了メソッド
+	int Init();							// プレイヤーキャラクターのUIの初期化メソッド
+	void Update(int maxHP, int nowHP);	// プレイヤーキャラクターのUIの更新メソッド
+	void Draw(bool isBleeding);			// プレイヤーキャラクターのUIの描画ソッド
+	void End();							// プライヤーキャラクターのUIの終了メソッド
 };

@@ -42,6 +42,8 @@ int Player::Init(POINT startPosition)
 
 	isBleeding = false;
 
+	//bleedingElapseFrame = BleedingInterval;		// 出血状態になった際にすぐにダメージを受けるように経過時間を設定
+
 	inputVector = 5;			// 入力方向を5(ニュートラル)に設定
 	pastFacingDirection = 5;	// プレイヤーが前に向いていた向きを5に設定
 
@@ -62,7 +64,7 @@ int Player::Init(POINT startPosition)
 		return -1;	// -1を返す(初期化失敗)
 	}
 
-	if (playerUI.Init(maxHP) == -1)		// プレイヤーのUIの初期化に失敗したら
+	if (playerUI.Init() == -1)	// プレイヤーのUIの初期化に失敗したら
 	{
 		return -1;	// -1を返す(初期化失敗)
 	}
@@ -111,7 +113,7 @@ void Player::Update(Map* mapManager, GimmickManager* gimmickManager)
 
 	ProcessBleeding();	// 出血の処理を行う
 
-	playerUI.Update(hp);	// プレイヤーのUIを更新
+	playerUI.Update(maxHP, hp);		// プレイヤーのUIを更新
 
 	return;
 }
@@ -133,6 +135,8 @@ void Player::Draw()
 	if (GameDebug >= 2)
 	{
 		DrawCircle(characterPosition.x, characterPosition.y, 2, Color_SkyBlue, true, 1);
+
+		DrawFormatStringToHandleAlign(GameWindowWidth / 2 + 400, GameWindowHeight / 2, FAlign_AllCenter, Color_LightGreen, KHDot_50_2, "HP: %d", hp);
 	}
 
 	return;
@@ -248,9 +252,18 @@ void Player::ProcessBleeding()
 {
 	if (isBleeding)		// 出血状態なら
 	{
-		Calc_HP(1, TRUE);	// 1のスリップダメージを受ける
+		//if (bleedingElapseFrame >= BleedingInterval)		// 経過時間が出血の間隔以上となったら
+		//{
+			Calc_HP(1, TRUE);	// 1のスリップダメージを受ける
 
-		Sound_Play(SE_Bleeding);	// 出血のSEを再生
+			//bleedingElapseFrame = 0;	// 出血の経過時間をリセット
+
+			Sound_Play(SE_Bleeding);	// 出血のSEを再生
+		//}
+		//else
+		//{
+		//	bleedingElapseFrame++;	// 出血の経過時間を加算
+		//}
 	}
 
 	return;
@@ -268,6 +281,8 @@ void Player::SetBleedingTrue()
 void Player::SetBleedingFalse()
 {
 	isBleeding = false;		// 出血状態にする
+
+	//bleedingElapseFrame = BleedingInterval;		// 出血の経過時間を初期値に戻す
 
 	return;
 }

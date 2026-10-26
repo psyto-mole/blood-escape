@@ -1,6 +1,7 @@
 /* +++ プレイヤーキャラクターのUIのソースファイル +++ */
 
 #include "PlayerUI.h"
+#include "GameManager.h"
 #include "Geometry.h"
 #include "Font.h"
 #include "Color.h"
@@ -22,20 +23,29 @@ PlayerUI::~PlayerUI()
 }
 
 /* --- プレイヤーキャラクターのUIの初期化メソッド --- */
-int PlayerUI::Init(int maxHP)
+int PlayerUI::Init()
 {
-	maxHPBar = GetRect(PlayerHPBarUpperLeftX, PlayerHPBarUpperLeftY, PlayerHPBarUpperLeftX + maxHP + 1, PlayerHPBarLowerRightY);
-	hpBar = GetRect(PlayerHPBarUpperLeftX, PlayerHPBarUpperLeftY, PlayerHPBarUpperLeftX + hp + 1, PlayerHPBarLowerRightY);
+	hpBarFrame = GetRectOnPoint(PlayerHPBarCenterX, PlayerHPBarCenterY, PlayerHPBarFrameWidth, PlayerHPBarFrameHeight);													// HPバーの外枠の矩形を取得
+	hpBarInside = GetRect(PlayerHPBarInsideUpperLeftX, PlayerHPBarInsideUpperLeftY, PlayerHPBarInsideUpperLeftX + PlayerHPBarInsideWidth, PlayerHPBarInsideLowerRightY);	// HPバーの内側の矩形を取得
 
-	bleedingUIImage = LoadGraph(PathOfBleedingUI);
+	bleedingIcon = LoadGraph(PathOfBleedingUI);		// 出血のアイコンの画像を取得
 
 	return 0;
 }
 
 /* --- プレイヤーキャラクターのUIの更新メソッド --- */
-void PlayerUI::Update(int nowHP)
+void PlayerUI::Update(int maxHP, int nowHP)
 {
-	hpBar = GetRect(PlayerHPBarUpperLeftX, PlayerHPBarUpperLeftY, PlayerHPBarUpperLeftX + hp + 1, PlayerHPBarLowerRightY);	// HPバーのサイズを再定義
+	int hpRatio;	// HPの割合
+
+	hpRatio = (int)(nowHP * PlayerHPBarInsideWidth / maxHP);		// プレイヤーのHPバーの幅を再計算
+
+	if (GameDebug >= 2)
+	{
+		DrawFormatStringToHandleAlign(PlayerHPBarInsideUpperLeftX - 100, PlayerHPBarCenterY + 200, FAlign_AllCenter, Color_LightGreen, KHDot_40_2, "hpRatio : %d", hpRatio);
+	}
+
+	hpBarInside = GetRect(PlayerHPBarInsideUpperLeftX, PlayerHPBarInsideUpperLeftY, PlayerHPBarInsideUpperLeftX + hpRatio, PlayerHPBarInsideLowerRightY);	// HPバーのサイズを更新
 
 	return;
 }
@@ -43,13 +53,23 @@ void PlayerUI::Update(int nowHP)
 /* --- プレイヤーキャラクターのUIの描画ソッド --- */
 void PlayerUI::Draw(bool isBleeding)
 {
-	DrawFormatStringToHandleAlign(							// 「HP/最大HP」を描画
-		PlayerHPBarUpperLeftX - 50, PlayerHPBarCenterY,
-		FAlign_AllCenter, Color_White, KHDot_30_1,
-		"%d/%d", hp, maxHP
-	);
-	DrawRect(maxHPBar, Color_Purple, true, 1);	// 最大HPを描画
-	DrawRect(hpBar, Color_Red, true, 1);		// HPを描画
+	DrawFormatStringToHandleAlign(PlayerHPBarInsideUpperLeftX - 100, PlayerHPBarCenterY, FAlign_AllCenter, Color_White, KHDot_50_2, "%s", LabelOfPlayerHPBar);	// HPバーのラベルを描画
+
+	DrawRect(hpBarFrame, Color_Violet, true, 1);	// HPバーの背景を描画
+	DrawRect(hpBarFrame, Color_White, false, 2);	// HPバーの外枠を描画
+	DrawRect(hpBarInside, Color_Red, true, 1);		// HPバーの内側を描画
+
+	if (isBleeding)		// プレイヤーが出血状態なら
+	{
+		POINT bleedingIconPosition = GetPoint(PlayerHPBarCenterX + PlayerHPBarFrameWidth / 2 + 100, PlayerHPBarCenterY);	// 出血アイコンを描画する座標を計算
+
+		DrawExtendGraphOnPoint(bleedingIconPosition, 64, 64, bleedingIcon, FALSE);	// 出血アイコンを描画
+	}
+
+	if (GameDebug >= 2)
+	{
+		DrawFormatStringToHandleAlign(PlayerHPBarInsideUpperLeftX + 300, PlayerHPBarCenterY + 200, FAlign_AllCenter, Color_LightGreen, KHDot_40_2, "HPBar inside width : %d", PlayerHPBarInsideWidth);
+	}
 
 	return;
 }
@@ -57,7 +77,7 @@ void PlayerUI::Draw(bool isBleeding)
 /* --- プライヤーキャラクターのUIの終了メソッド --- */
 void PlayerUI::End()
 {
-	DeleteGraph(bleedingUIImage);	// 出血のUIの画像を破棄
+	DeleteGraph(bleedingIcon);	// 出血のアイコンの画像を破棄
 
 	return;
 }

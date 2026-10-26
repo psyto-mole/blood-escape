@@ -14,6 +14,7 @@ class GimmickManager;
 #define PlayerSpeed	5		// プレイヤーの移動速度
 
 #define DamageOfSelfHarm	10	// 自傷のダメージ
+//#define BleedingInterval	10	// 出血ダメージの間隔
 
 /* --- プレイヤークラス(Characterクラスの派生クラス) --- */
 class Player : public Character
@@ -23,6 +24,8 @@ protected:
 	int pastFacingDirection;	// プレイヤーが前に向いていた向き
 
 	int playerAnimation[PlayerAnimationDivNum];		// プレイヤーのアニメーションの画像ハンドルの配列
+
+	//int bleedingElapseFrame;	// 出血中の経過時間
 
 	bool isBleeding;	// 出血状態
 
