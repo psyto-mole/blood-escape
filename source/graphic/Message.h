@@ -32,9 +32,9 @@ extern MessagePattern displayMessagePattern;
 #define BackButtonText	"<< メニューTOP"	// 「戻る」ボタンのテキスト
 
 
-/* +++ プレイヤー +++ */
-#define NamePlayer	"プレイヤー"
-#define NameEnemy	"エネミー"
+/* === プレイヤー === */
+/* +++ プレイヤーUI +++ */
+#define LabelOfPlayerHPBar	"Blood"		// プレイヤーのHPバーのラベル
 
 
 /* === シーンマネージャ === */
