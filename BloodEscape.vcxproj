@@ -26,7 +26,6 @@
     <ClCompile Include="source\core\Color.cpp" />
     <ClCompile Include="source\core\Font.cpp" />
     <ClCompile Include="source\core\Key.cpp" />
-    <ClCompile Include="source\core\Mouse.cpp" />
     <ClCompile Include="source\core\Sound.cpp" />
     <ClCompile Include="source\core\TextScroll.cpp" />
     <ClCompile Include="source\gimmick\Altar.cpp" />
@@ -69,7 +68,6 @@
     <ClInclude Include="source\core\Font.h" />
     <ClInclude Include="source\core\GameManager.h" />
     <ClInclude Include="source\core\Key.h" />
-    <ClInclude Include="source\core\Mouse.h" />
     <ClInclude Include="source\core\Sound.h" />
     <ClInclude Include="source\core\TextScroll.h" />
     <ClInclude Include="source\gimmick\Altar.h" />
@@ -181,13 +179,13 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\Users\woo09\Documents\DXlibrary\DxLib_VC\プロジェクトに追加すべきファイル_VC用</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\\DXlibrary\\DxLib_VC\\プロジェクトに追加すべきファイル_VC用;.\\source\\character;.\\source\\core;.\\source\\graphic;.\\source\\parameter;.\\source\\scene;.\\source\\gimmick;.\\source\\map;.\\source;.\\source\\ui</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\woo09\Documents\DXlibrary\DxLib_VC\プロジェクトに追加すべきファイル_VC用</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>.\\DXlibrary\\DxLib_VC\\プロジェクトに追加すべきファイル_VC用</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -213,13 +211,13 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\Users\woo09\Documents\DXlibrary\DxLib_VC\プロジェクトに追加すべきファイル_VC用</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\\DXlibrary\\DxLib_VC\\プロジェクトに追加すべきファイル_VC用;.\\source\\character;.\\source\\core;.\\source\\graphic;.\\source\\parameter;.\\source\\scene;.\\source\\gimmick;.\\source\\map;.\\source;.\\source\\ui</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
-      <SubSystem>Console</SubSystem>
+      <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\woo09\Documents\DXlibrary\DxLib_VC\プロジェクトに追加すべきファイル_VC用</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>.\\DXlibrary\\DxLib_VC\\プロジェクトに追加すべきファイル_VC用</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
