@@ -4,9 +4,9 @@
 #include "DxLib.h"
 
 
-#define MapWidth        60  // マップの横幅
-#define MapHeight       30  // マップの縦幅
-#define TileSize        32  // タイルサイズ
+#define MapWidth        40  // マップの横のタイル数
+#define MapHeight       20  // マップの縦のタイル数
+#define TileSize        64  // タイルサイズ
 #define TileSetWidth    3   // タイルセットの横方向のタイル数(タイルセットの画像のサイズ/タイルサイズ)
 
 #define HollowTile      10  // 空洞
