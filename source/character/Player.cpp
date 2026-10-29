@@ -132,12 +132,12 @@ void Player::Draw()
 
 	playerUI.Draw(isBleeding);	// プレイヤーのUIを描画
 
-	if (GameDebug >= 2)
+	/*if (GameDebug >= 2)
 	{
 		DrawCircle(characterPosition.x, characterPosition.y, 2, Color_SkyBlue, true, 1);
 
 		DrawFormatStringToHandleAlign(GameWindowWidth / 2 + 400, GameWindowHeight / 2, FAlign_AllCenter, Color_LightGreen, KHDot_50_2, "HP: %d", hp);
-	}
+	}*/
 
 	return;
 }
@@ -333,18 +333,18 @@ void Player::PlayerAnimation()
 	case 1:
 		/* +++ 1方向(左下)なら +++ */
 
-		DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[3], TRUE);
+		DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[4], TRUE);
 		break;
 	case 2:
 		/* +++ 2方向(下)なら +++ */
 
 		if (isBleeding)
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[2], TRUE);
+			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[3], TRUE);
 		}
 		else
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[1], TRUE);
+			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[2], TRUE);
 		}
 		break;
 	case 3:
@@ -352,34 +352,35 @@ void Player::PlayerAnimation()
 
 		if (isBleeding)
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[4], TRUE);
+			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[5], TRUE);
 		}
 		else
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[3], TRUE);
+			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[4], TRUE);
 		}
 		break;
 	case 4:
 		/* +++ 4方向(左)なら +++ */
 
-		DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[5], TRUE);
+		DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[6], TRUE);
 		break;
 	case 5:
-		/* +++ 5方向(左)なら +++ */
+		/* +++ 5方向(ニュートラル)なら +++ */
 
-		DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[0], TRUE);
+		if (isBleeding)
+		{
+			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[1], TRUE);
+		}
+		else
+		{
+			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[0], TRUE);
+		}
 		break;
 	case 6:
 		/* +++ 6方向(右)なら +++ */
 
-		if (isBleeding)
-		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[6], TRUE);
-		}
-		else
-		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[5], TRUE);
-		}
+		
+		DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[6], TRUE);
 		break;
 	case 7:
 		/* +++ 7方向(左上)なら +++ */
