@@ -5,8 +5,8 @@
 #include "Player.h"
 
 
-#define GimmickSize	32		// ギミックの大きさ
-#define GimmickStateMax	10	// ギミックの状態の種類の最大
+#define GimmickSize		64		// ギミックの大きさ
+#define GimmickStateMax	4		// ギミックの状態の種類の最大
 
 /* --- ギミックのタグの列挙型 --- */
 enum class GimmickTag
