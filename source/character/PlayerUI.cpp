@@ -40,10 +40,10 @@ void PlayerUI::Update(int maxHP, int nowHP)
 
 	hpRatio = (int)(nowHP * PlayerHPBarInsideWidth / maxHP);		// プレイヤーのHPバーの幅を再計算
 
-	if (GameDebug >= 2)
+	/*if (GameDebug >= 2)
 	{
 		DrawFormatStringToHandleAlign(PlayerHPBarInsideUpperLeftX - 100, PlayerHPBarCenterY + 200, FAlign_AllCenter, Color_LightGreen, KHDot_40_2, "hpRatio : %d", hpRatio);
-	}
+	}*/
 
 	hpBarInside = GetRect(PlayerHPBarInsideUpperLeftX, PlayerHPBarInsideUpperLeftY, PlayerHPBarInsideUpperLeftX + hpRatio, PlayerHPBarInsideLowerRightY);	// HPバーのサイズを更新
 
@@ -66,10 +66,10 @@ void PlayerUI::Draw(bool isBleeding)
 		DrawExtendGraphOnPoint(bleedingIconPosition, 64, 64, bleedingIcon, FALSE);	// 出血アイコンを描画
 	}
 
-	if (GameDebug >= 2)
+	/*if (GameDebug >= 2)
 	{
 		DrawFormatStringToHandleAlign(PlayerHPBarInsideUpperLeftX + 300, PlayerHPBarCenterY + 200, FAlign_AllCenter, Color_LightGreen, KHDot_40_2, "HPBar inside width : %d", PlayerHPBarInsideWidth);
-	}
+	}*/
 
 	return;
 }

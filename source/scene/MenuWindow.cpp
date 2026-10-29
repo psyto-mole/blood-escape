@@ -3,7 +3,6 @@
 #include "MenuWindow.h"
 #include "GameManager.h"
 #include "Key.h"
-#include "Mouse.h"
 #include "Geometry.h"
 #include "Image.h"
 #include "Color.h"
@@ -232,10 +231,10 @@ void MenuWindow::Draw()
 		return;		// 何もせずに終了
 	}
 
-	if (GameDebug >= 2)
+	/*if (GameDebug >= 2)
 	{
 		DrawFormatStringToHandleAlign(GameWindowWidth - 200, GameWindowHeight / 2, FAlign_AllCenter,  Color_LightGreen, KHDot_30_1,  "selectedIndex : %d", selectedIndex);
-	}
+	}*/
 
 	DrawRect(menuWindowFrame, Color_White, true, 1);	// メニュー画面の外枠を描画
 	DrawRect(menuWindowInside, Color_Black, true, 1);	// メニュー画面の内側を描画
@@ -334,10 +333,11 @@ void MenuWindow::Draw()
 		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY - 200), 96, 96, imageKeyA, FALSE);
 
 		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY - 200, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailInteractKey);
-		if (GameDebug >= 2)
+		
+		/*if (GameDebug >= 2)
 		{
 			DrawLine(MenuWindowCenterX - 300, MenuWindowCenterY - 200, MenuWindowCenterX, MenuWindowCenterY - 200, Color_Green, 2);
-		}
+		}*/
 
 
 		/* +++ 自傷の説明 +++ */
@@ -345,10 +345,10 @@ void MenuWindow::Draw()
 
 		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY - 50, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailSelfHarmKey);
 
-		if (GameDebug >= 2)
+		/*if (GameDebug >= 2)
 		{
 			DrawLine(MenuWindowCenterX - 300, MenuWindowCenterY - 50, MenuWindowCenterX, MenuWindowCenterY - 50, Color_Green, 2);
-		}
+		}*/
 
 
 		/* +++ 移動方法の説明 +++ */
@@ -410,7 +410,6 @@ void MenuWindow::Draw()
 		DrawFormatStringToHandleAlign(MenuWindowCenterX - 200, MenuWindowCenterY - 200, FAlign_AllCenter, Color_LightBlue, KHDot_50_2, "%s", MusicUsed);	// 「使用楽曲」の文字列を水色で描画
 		DrawFormatStringToHandleAlign(MenuWindowCenterX - 200, MenuWindowCenterY - 150, FAlign_AllCenter, Color_White, KHDot_30_1, "%s", MaohDamashi);		// 「魔王魂」の文字列を水色で描画
 		DrawFormatStringToHandleAlign(MenuWindowCenterX - 200, MenuWindowCenterY - 100, FAlign_AllCenter, Color_White, KHDot_30_1, "%s", SoundEffectLab);	// 「効果音ラボ」の文字列を水色で描画
-		DrawFormatStringToHandleAlign(MenuWindowCenterX - 200, MenuWindowCenterY - 50, FAlign_AllCenter, Color_White, KHDot_30_1, "%s", OtoLogic);			// 「OtoLogic」の文字列を水色で描画
 		
 		DrawFormatStringToHandleAlign(MenuWindowCenterX + 200, MenuWindowCenterY - 200, FAlign_AllCenter, Color_Purple, KHDot_50_2, "%s", ToolUsed);	// 「使用ツール」の文字列を紫で描画
 		DrawFormatStringToHandleAlign(MenuWindowCenterX + 200, MenuWindowCenterY - 150, FAlign_AllCenter, Color_White, KHDot_30_1, "%s", DotArt);		// 「DotArt」の文字列を紫で描画
