@@ -2,7 +2,6 @@
 
 #include "MenuTab.h"
 #include "Key.h"
-#include "Mouse.h"
 #include "Geometry.h"
 #include "Color.h"
 #include "Font.h"

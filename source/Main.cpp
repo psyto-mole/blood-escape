@@ -8,7 +8,6 @@
 #include "Font.h"
 #include "Color.h"
 #include "Key.h"
-#include "Mouse.h"
 #include "Sound.h"
 #include "SceneManager.h"
 #include "Geometry.h"
@@ -104,8 +103,6 @@ int Game_Init(SceneManager* sceneManager)
 
 	Key_Init();		// キー入力処理の初期化
 
-	Mouse_Init();	// マウス処理の初期化
-
 	/* +++ サウンド処理の初期化 +++ */
 	if (Sound_Init() == -1)		// 初期化失敗
 	{
@@ -150,9 +147,6 @@ int Game_Update(SceneManager* sceneManager)
 	{
 		return -1;	// 更新不可(-1)を返す
 	}
-
-	/* +++ マウス入力の取得 +++ */
-	Mouse_Update();
 
 	/* +++ カラー処理 +++ */
 	Color_Process();
