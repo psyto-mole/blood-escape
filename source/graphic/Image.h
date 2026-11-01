@@ -7,6 +7,11 @@
 /* +++ マップのタイルセットの画像パス +++ */
 #define PathOfPassableTile		".\\image\\MapTile10_96x96.png"		// 通行可能タイルの画像のパス
 #define PathOfImpassableTile	".\\image\\MapTile20_96x96.png"		// 通行不可タイルの画像のパス
+#define TileSetDivX			3										// タイルセットの横方向の分割数
+#define TileSetDivY			3										// タイルセットの縦方向の分割数
+#define TileSetDivNum		9										// タイルセットの分割数
+#define TileSetDivSizeX		32										// タイルセットの分割後の横方向のサイズ
+#define TileSetDivSizeY		32										// タイルセットの分割後の縦方向のサイズ
 
 
 /* === ギミックの画像パス === */
