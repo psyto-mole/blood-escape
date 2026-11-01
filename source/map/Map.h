@@ -6,7 +6,7 @@
 
 #define MapWidth        40  // マップの横のタイル数
 #define MapHeight       20  // マップの縦のタイル数
-#define TileSize        64  // タイルサイズ
+#define TileSize        48  // タイルサイズ
 #define TileSetWidth    3   // タイルセットの横方向のタイル数(タイルセットの画像のサイズ/タイルサイズ)
 
 #define HollowTile      10  // 空洞
