@@ -5,8 +5,8 @@
 
 
 /* +++ マップのタイルセットの画像パス +++ */
-#define PathOfPassableTile		".\\image\\MapTile10_192x192.png"	// 通行可能タイルの画像のパス
-#define PathOfImpassableTile	".\\image\\MapTile20_192x192.png"	// 通行不可タイルの画像のパス
+#define PathOfPassableTile		".\\image\\MapTile10_96x96.png"		// 通行可能タイルの画像のパス
+#define PathOfImpassableTile	".\\image\\MapTile20_96x96.png"		// 通行不可タイルの画像のパス
 
 
 /* === ギミックの画像パス === */
