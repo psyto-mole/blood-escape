@@ -235,6 +235,11 @@ void Map::Draw() const
             tileFirstDigit = tile % 10;     // タイルデータの1桁目を取得
             tileSecondDigit = tile / 10;    // タイルデータの2桁目を取得
 
+            //if (tileFirstDigit >= 9 || tileSecondDigit >= 9)    // タイルデータがデータの範囲(0～8)外なら
+            //{
+            //    continue;   // 次のデータに移る
+            //}
+
             /* +++ タイルセット上の位置を計算 +++ */
             // * 横4個, tile == 6の場合
             // *
@@ -263,7 +268,6 @@ void Map::Draw() const
             {
             case 1:
                 /* +++ 通行可能タイルなら +++ */
-
                 DrawExtendGraph(screenX, screenY, screenX + MapTileSize,screenY + MapTileSize, passableTileImage[tileFirstDigit], TRUE);     // 通行可能タイルセットからタイルチップを選択して描画
                 break;
             case 2:
@@ -277,8 +281,8 @@ void Map::Draw() const
 
             if (GameDebug >= 3)
             {
-                DrawRect(GetRect(screenX, screenY, screenX + TileSize, screenY + TileSize), Color_LightGreen, false, 1);
-                DrawFormatStringToHandleAlign(screenX + TileSize / 2, screenY + TileSize / 2, FAlign_AllCenter, Color_LightGreen, KHDot_20_1, "%d", tile);
+                DrawRect(GetRect(screenX, screenY, screenX + MapTileSize, screenY + MapTileSize), Color_LightGreen, false, 1);
+                DrawFormatStringToHandleAlign(screenX + MapTileSize / 2, screenY + MapTileSize / 2, FAlign_AllCenter, Color_LightGreen, KHDot_20_1, "%d", tile);
             }
         }
     }
