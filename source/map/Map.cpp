@@ -5,7 +5,6 @@
 #include <string.h>
 #include "Map.h"
 #include "GameManager.h"
-#include "Image.h"
 #include "Font.h"
 #include "Color.h"
 #include "Geometry.h"
@@ -18,8 +17,12 @@ Map::Map()
     tileNumberY = 0;            // マップの縦方向のタイル数の初期化
     width = 0;                  // マップの横幅の初期化
     height = 0;                 // マップの縦幅の初期化
-    passableTileImage = -1;     // タイルセットの画像ハンドルの初期化
-    impassableTileImage = -1;   // タイルセットの画像ハンドルの初期化
+
+    for (int i = 0; i < TileSetDivNum; i++)
+    {
+        passableTileImage[i] = -1;     // タイルセットの画像ハンドルの配列の初期化
+        impassableTileImage[i] = -1;   // タイルセットの画像ハンドルの配列の初期化
+    }
 
     /* +++ マップデータの初期化 +++ */
     for (int y = 0; y < MapHeight; y++)
@@ -34,16 +37,20 @@ Map::Map()
 /* --- デストラクタ --- */
 Map::~Map()
 {
-    /* +++ 通行可能タイルセットの画像ハンドルを削除 +++ */
-    if (passableTileImage != -1)
+    /* +++ タイルセットの画像ハンドルを削除 +++ */
+    for (int i = 0; i < TileSetDivNum; i++)
     {
-        DeleteGraph(passableTileImage);
-    }
+        /* +++ 通行可能タイルセットの画像ハンドルを削除 +++ */
+        if (passableTileImage[i] != -1)
+        {
+            DeleteGraph(passableTileImage[i]);
+        }
 
-    /* +++ 通行不可タイルセットの画像ハンドルを削除 +++ */
-    if (impassableTileImage != -1)
-    {
-        DeleteGraph(impassableTileImage);
+        /* +++ 通行不可タイルセットの画像ハンドルを削除 +++ */
+        if (impassableTileImage[i] != -1)
+        {
+            DeleteGraph(impassableTileImage[i]);
+        }
     }
 }
 
@@ -148,8 +155,8 @@ int Map::Load(const char* csvPath)
 
     tileNumberY = y;     // 縦幅を取得
 
-    width = tileNumberX * TileSize;     // アップの横幅を計算
-    height = tileNumberY * TileSize;    // アップの縦幅を計算
+    width = tileNumberX * MapTileSize;     // アップの横幅を計算
+    height = tileNumberY * MapTileSize;    // アップの縦幅を計算
 
     fclose(fp);     // ファイルを閉じる
 
@@ -159,10 +166,7 @@ int Map::Load(const char* csvPath)
 /* --- タイルセットの画像を読み込むメソッド --- */
 int Map::LoadTileImage()
 {
-    passableTileImage = LoadGraph(PathOfPassableTile);      // 通行可能タイルセットの画像のハンドルを取得
-    impassableTileImage = LoadGraph(PathOfImpassableTile);  // 通行不可タイルセットの画像のハンドルを取得
-
-    if (passableTileImage == -1)    // 通行可能タイルセットの読み込みに失敗したなら
+    if (LoadDivGraph(PathOfPassableTile, TileSetDivNum, TileSetDivX, TileSetDivY, TileSetDivSizeX, TileSetDivSizeY, passableTileImage) == -1)    // 通行可能タイルセットの読み込みに失敗したなら
     {
         /* +++ メッセージボックスでエラーを報告 +++ */
         MessageBox(
@@ -175,7 +179,7 @@ int Map::LoadTileImage()
         return -1;   // -1(読み込み失敗)を返す
     }
 
-    if (impassableTileImage == -1)    // 通行不可タイルセットの読み込みに失敗したなら
+    if (LoadDivGraph(PathOfImpassableTile, TileSetDivNum, TileSetDivX, TileSetDivY, TileSetDivSizeX, TileSetDivSizeY, impassableTileImage) == -1)    // 通行不可タイルセットの読み込みに失敗したなら
     {
         /* +++ メッセージボックスでエラーを報告 +++ */
         MessageBox(
@@ -196,11 +200,6 @@ void Map::Draw() const
 {
     int x;  // 2次元配列の行番号
     int y;  // 2次元配列の列番号
-
-    if (passableTileImage == -1 || impassableTileImage == -1)    // タイルセットの画像が読み込めていないなら
-    {
-        return;     // 処理を終了
-    }
 
     /* +++ マップの描画 +++ */
     for (y = 0; y < tileNumberY; y++)
@@ -245,18 +244,19 @@ void Map::Draw() const
             // * 
             // * tileX = 6 % 4 = 2
             // * tileY = 6 / 4 = 1
-            tileX = tileFirstDigit % TileSetWidth;    // タイルセット上の横方向の位置を算出
-            tileY = tileFirstDigit / TileSetWidth;    // タイルセット上の縦方向の位置を算出
+
+            //tileX = tileFirstDigit % TileSetWidth;    // タイルセット上の横方向の位置を算出
+            //tileY = tileFirstDigit / TileSetWidth;    // タイルセット上の縦方向の位置を算出
 
 
             /* +++ タイルセット画像から切り出す位置の計算 +++ */
-            sourceX = tileX * TileSize;     // タイルセット画像から切り出す横方向の位置を算出
-            sourceY = tileY * TileSize;     // タイルセット画像から切り出す縦方向の位置を算出
+            //sourceX = tileX * TileSize;     // タイルセット画像から切り出す横方向の位置を算出
+            //sourceY = tileY * TileSize;     // タイルセット画像から切り出す縦方向の位置を算出
 
 
             /* +++ ゲーム画面上の描画位置の計算 +++ */
-            screenX = x * TileSize;     // 画面上の描画位置のX座標
-            screenY = y * TileSize;     // 画面上の描画位置Yの座標
+            screenX = x * MapTileSize;     // 画面上の描画位置のX座標
+            screenY = y * MapTileSize;     // 画面上の描画位置Yの座標
 
             /* +++ タイルの種類に応じて描画 +++ */
             switch(tileSecondDigit)
@@ -264,12 +264,12 @@ void Map::Draw() const
             case 1:
                 /* +++ 通行可能タイルなら +++ */
 
-                DrawRectGraph(screenX, screenY, sourceX, sourceY, TileSize, TileSize, passableTileImage, TRUE);     // 通行可能タイルセットから32x32サイズのタイルチップを切り出して描画
+                DrawExtendGraph(screenX, screenY, screenX + MapTileSize,screenY + MapTileSize, passableTileImage[tileFirstDigit], TRUE);     // 通行可能タイルセットからタイルチップを選択して描画
                 break;
             case 2:
                 /* +++ 通行不可タイルなら +++ */
 
-                DrawRectGraph(screenX, screenY, sourceX, sourceY, TileSize, TileSize, impassableTileImage, TRUE);   // 通行不可タイルセットから32x32サイズのタイルチップを切り出して描画
+                DrawExtendGraph(screenX, screenY, screenX + MapTileSize, screenY + MapTileSize, impassableTileImage[tileFirstDigit], TRUE);   // 通行不可タイルセットからタイルチップを選択して描画
                 break;
             default:
                 break;
@@ -325,13 +325,13 @@ int Map::GetCollisionTile(int x, int y) const
     //                   x
     // 
     //      ->4番目のタイル
-    while (j * TileSize < x)    // タイルの横幅が引数のX座標を超えるまで
+    while (j * MapTileSize < x)    // タイルの横幅が引数のX座標を超えるまで
     {
         j++;    // 行番号を加算
     }
 
     /* +++ 引数のY座標が属するタイルの列番号を取得 +++ */
-    while (i * TileSize < y)    // タイルの縦幅が引数のY座標を超えるまで
+    while (i * MapTileSize < y)    // タイルの縦幅が引数のY座標を超えるまで
     {
         i++;    // 列番号を加算
     }
@@ -360,7 +360,7 @@ int Map::GetCollisionTile(POINT position) const
     int j = 0;  // マップデータの2次元配列の行番号
 
     /* +++ 引数のX座標が属するタイルの行番号を取得 +++ */
-    while (j * TileSize < position.x)   // タイルの横幅が引数のX座標を超えるまで
+    while (j * MapTileSize < position.x)   // タイルの横幅が引数のX座標を超えるまで
     {
         j++;    // 行番号を加算
     }
@@ -373,7 +373,7 @@ int Map::GetCollisionTile(POINT position) const
     }
 
     /* +++ 引数のY座標が属するタイルの列番号を取得 +++ */
-    while (i * TileSize < position.y)   // タイルの縦幅が引数のY座標を超えるまで
+    while (i * MapTileSize < position.y)   // タイルの縦幅が引数のY座標を超えるまで
     {
         i++;    // 列番号を加算
     }

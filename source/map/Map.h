@@ -2,12 +2,12 @@
 /* === マップ関連の処理のヘッダファイル === */
 
 #include "DxLib.h"
+#include "Image.h"
 
 
 #define MapWidth        40  // マップの横のタイル数
 #define MapHeight       20  // マップの縦のタイル数
-#define TileSize        48  // タイルサイズ
-#define TileSetWidth    3   // タイルセットの横方向のタイル数(タイルセットの画像のサイズ/タイルサイズ)
+#define MapTileSize     48  // 描画時のタイルサイズ
 
 #define HollowTile      10  // 空洞
 #define PassableTile    1   // 通行可能タイルの10の位
@@ -24,8 +24,8 @@ private:
     int width;      // マップの横幅(横方向のタイル数 x タイルサイズ)
     int height;     // マップの縦幅(縦方向のタイル数 x タイルサイズ)
 
-    int passableTileImage;      // 通行可能タイルセットの画像ハンドル
-    int impassableTileImage;    // 通行不可タイルセットの画像ハンドル
+    int passableTileImage[TileSetDivNum];      // 通行可能タイルセットの画像ハンドルの配列
+    int impassableTileImage[TileSetDivNum];    // 通行不可タイルセットの画像ハンドルの配列
 
 public:
     Map();      // コンストラクタ
