@@ -275,11 +275,11 @@ void Map::Draw() const
                 break;
             }
 
-            /*if (GameDebug >= 3)
+            if (GameDebug >= 3)
             {
                 DrawRect(GetRect(screenX, screenY, screenX + TileSize, screenY + TileSize), Color_LightGreen, false, 1);
                 DrawFormatStringToHandleAlign(screenX + TileSize / 2, screenY + TileSize / 2, FAlign_AllCenter, Color_LightGreen, KHDot_20_1, "%d", tile);
-            }*/
+            }
         }
     }
 }
@@ -344,14 +344,14 @@ int Map::GetCollisionTile(POINT position) const
 {
     if (position.x < 0 || position.x >= width || position.y < 0 || position.y >= height)    // 引数で受け取った位置がマップの範囲外なら
     {
-        /*if (GameDebug >= 2)
+        if (GameDebug >= 2)
         {
             DrawFormatStringToHandleAlign(GameWindowWidth - 300, GameWindowHeight / 2 - 200, FAlign_AllCenter, Color_LightBlue, KHDot_20_1, "position.x : %d", position.x);
             DrawFormatStringToHandleAlign(GameWindowWidth - 300, GameWindowHeight / 2 - 150, FAlign_AllCenter, Color_LightBlue, KHDot_20_1, "map tileNumberX : %d", tileNumberX);
             DrawFormatStringToHandleAlign(GameWindowWidth - 300, GameWindowHeight / 2 - 100, FAlign_AllCenter, Color_Green, KHDot_20_1, "position.y : %d", position.y);
             DrawFormatStringToHandleAlign(GameWindowWidth - 300, GameWindowHeight / 2 - 50, FAlign_AllCenter, Color_Green, KHDot_20_1, "map tileNumberY : %d", tileNumberY);
             DrawFormatStringToHandleAlign(GameWindowWidth - 300, GameWindowHeight / 2, FAlign_AllCenter, Color_Yellow, KHDot_30_1, "Next positon is out of map.");
-        }*/
+        }
 
         return -1;  // -1を返す
     }
@@ -385,10 +385,10 @@ int Map::GetCollisionTile(POINT position) const
         i = 0;
     }
 
-    /*if (GameDebug >= 2)
+    if (GameDebug >= 2)
     {
         DrawFormatStringToHandleAlign(GameWindowWidth - 300, GameWindowHeight / 2, FAlign_AllCenter, Color_Yellow, KHDot_30_1, "Map data : %d.", mapData[i][j]);
-    }*/
+    }
 
     
 

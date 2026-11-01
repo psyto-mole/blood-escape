@@ -90,10 +90,10 @@ void Altar::Draw()
 		break;
 	}
 
-	/*if (GameDebug >= 2)
+	if (GameDebug >= 2)
 	{
 		DrawFormatStringToHandleAlign(positionX, positionY, FAlign_AllCenter, Color_LightGreen, KHDot_20_1, "%d", gimmickID);
-	}*/
+	}
 
 	return;
 }

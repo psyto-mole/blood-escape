@@ -7,8 +7,8 @@
 #include "Player.h"
 
 
-#define MaxNumberOfGimmick	100		// ステージ中のギミック数の最大値
-#define NumberOfGimmickData	6		// csvファイルから読み込むギミック1つあたりのデータの数
+#define MaxNumberOfGimmick		100		// ステージ中のギミック数の最大値
+#define NumberOfGimmickData		6		// csvファイルから読み込むギミック1つあたりのデータの数
 
 /* --- ギミックマネージャークラス --- */
 class GimmickManager

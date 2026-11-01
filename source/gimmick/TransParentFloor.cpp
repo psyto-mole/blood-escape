@@ -88,10 +88,10 @@ void TransparentFloor::Draw()
 		break;
 	}
 
-	/*if (GameDebug >= 2)
+	if (GameDebug >= 2)
 	{
 		DrawRect(GetRect(positionX - GimmickSize / 2, positionY - GimmickSize / 2, positionX + GimmickSize / 2 + 1, positionY + GimmickSize / 2 + 1), Color_Green, false, 3);
-	}*/
+	}
 
 	return;
 }

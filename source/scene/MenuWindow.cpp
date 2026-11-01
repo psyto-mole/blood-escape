@@ -231,10 +231,10 @@ void MenuWindow::Draw()
 		return;		// 何もせずに終了
 	}
 
-	/*if (GameDebug >= 2)
+	if (GameDebug >= 2)
 	{
 		DrawFormatStringToHandleAlign(GameWindowWidth - 200, GameWindowHeight / 2, FAlign_AllCenter,  Color_LightGreen, KHDot_30_1,  "selectedIndex : %d", selectedIndex);
-	}*/
+	}
 
 	DrawRect(menuWindowFrame, Color_White, true, 1);	// メニュー画面の外枠を描画
 	DrawRect(menuWindowInside, Color_Black, true, 1);	// メニュー画面の内側を描画
@@ -334,10 +334,10 @@ void MenuWindow::Draw()
 
 		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY - 200, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailInteractKey);
 		
-		/*if (GameDebug >= 2)
+		if (GameDebug >= 2)
 		{
 			DrawLine(MenuWindowCenterX - 300, MenuWindowCenterY - 200, MenuWindowCenterX, MenuWindowCenterY - 200, Color_Green, 2);
-		}*/
+		}
 
 
 		/* +++ 自傷の説明 +++ */
@@ -345,10 +345,10 @@ void MenuWindow::Draw()
 
 		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY - 50, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailSelfHarmKey);
 
-		/*if (GameDebug >= 2)
+		if (GameDebug >= 2)
 		{
 			DrawLine(MenuWindowCenterX - 300, MenuWindowCenterY - 50, MenuWindowCenterX, MenuWindowCenterY - 50, Color_Green, 2);
-		}*/
+		}
 
 
 		/* +++ 移動方法の説明 +++ */

@@ -65,7 +65,7 @@ void Character::MoveCharacter(Map* mapManager, GimmickManager* gimmickManager,in
 	}
 	else
 	{
-		/*if (GameDebug >= 2)
+		if (GameDebug >= 2)
 		{
 			if (mapManager->IsPassable(nextPosition) != true)
 			{
@@ -76,7 +76,7 @@ void Character::MoveCharacter(Map* mapManager, GimmickManager* gimmickManager,in
 			{
 				DrawFormatStringToHandleAlign(GameWindowWidth - 300, GameWindowHeight / 2 + 250, FAlign_AllCenter, Color_Violet, KHDot_30_1, "Gimmick is not Passable");
 			}
-		}*/
+		}
 	}
 
 	return;

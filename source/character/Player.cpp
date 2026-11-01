@@ -132,12 +132,12 @@ void Player::Draw()
 
 	playerUI.Draw(isBleeding);	// ƒvƒŒƒCƒ„[‚ÌUI‚ð•`‰æ
 
-	/*if (GameDebug >= 2)
+	if (GameDebug >= 2)
 	{
 		DrawCircle(characterPosition.x, characterPosition.y, 2, Color_SkyBlue, true, 1);
 
 		DrawFormatStringToHandleAlign(GameWindowWidth / 2 + 400, GameWindowHeight / 2, FAlign_AllCenter, Color_LightGreen, KHDot_50_2, "HP: %d", hp);
-	}*/
+	}
 
 	return;
 }

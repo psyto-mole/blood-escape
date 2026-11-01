@@ -94,26 +94,26 @@ void StageScene::Update()
     // クリア判定
     // -----------------
 
-    //if (GameDebug >= 1)
-    //{
-    //    if (Key_Check_Click(KEY_INPUT_RETURN))
-    //    {
-    //        transition.transitionType = TransitionType::ChangeScene;    // 遷移の状態をシーン切り替えにする
+    if (GameDebug >= 1)
+    {
+        if (Key_Check_Click(KEY_INPUT_RETURN))
+        {
+            transition.transitionType = TransitionType::ChangeScene;    // 遷移の状態をシーン切り替えにする
 
-    //        if (stageNumber >= NumberOfStage)
-    //        {
-    //            transition.sceneType = SceneType::Clear;    // 遷移情報のシーンの種類をクリアシーンにする
-    //        }
-    //        else
-    //        {
-    //            transition.sceneType = SceneType::Stage;    // 遷移情報のシーンの種類をステージにする
+            if (stageNumber >= NumberOfStage)
+            {
+                transition.sceneType = SceneType::Clear;    // 遷移情報のシーンの種類をクリアシーンにする
+            }
+            else
+            {
+                transition.sceneType = SceneType::Stage;    // 遷移情報のシーンの種類をステージにする
 
-    //            transition.stageNum = stageNumber + 1;  //  遷移情報のステージ番号に自身の番号 + 1を代入
-    //        }
+                transition.stageNum = stageNumber + 1;  //  遷移情報のステージ番号に自身の番号 + 1を代入
+            }
 
-    //        return;
-    //    }
-    //}
+            return;
+        }
+    }
 
     if (gimmickManager.CheckStageClear())    // 　プレイヤーがゴールに到達したら
     {
@@ -137,19 +137,19 @@ void StageScene::Update()
     // ゲームオーバー判定
     // --------------------------
 
-    //if (GameDebug >= 1)
-    //{
-    //    if (Key_Check_Click(KEY_INPUT_SPACE))  // ゲームオーバーになったら
-    //    {
-    //        transition.transitionType = TransitionType::ChangeScene;    // 遷移の状態をシーン切り替えにする
+    if (GameDebug >= 1)
+    {
+        if (Key_Check_Click(KEY_INPUT_SPACE))  // ゲームオーバーになったら
+        {
+            transition.transitionType = TransitionType::ChangeScene;    // 遷移の状態をシーン切り替えにする
 
-    //        transition.sceneType = SceneType::GameOver;     // 遷移情報のシーンの種類をゲームオーバーシーンにする
+            transition.sceneType = SceneType::GameOver;     // 遷移情報のシーンの種類をゲームオーバーシーンにする
 
-    //        transition.stageNum = stageNumber;  // 遷移情報のステージ番号に自身の番号を代入する
+            transition.stageNum = stageNumber;  // 遷移情報のステージ番号に自身の番号を代入する
 
-    //        return;
-    //    }
-    //}
+            return;
+        }
+    }
 
     if (playerObject.IsGameOver())  // 　ゲームオーバーなら
     {
@@ -172,13 +172,13 @@ void StageScene::Draw()
     gimmickManager.Draw();  // ギミックの描画
     playerObject.Draw();    // プレイヤー描画
 
-    //if (GameDebug >= 2)
-    //{
-    //    if (playerObject.IsGameOver())  // 　ゲームオーバーなら
-    //    {
-    //        DrawFormatStringToHandleAlign(GameWindowWidth / 2, GameWindowHeight / 2, FAlign_AllCenter, Color_LightGreen, KHDot_30_1, "Player HP: %d", playerObject.Get_HP());
-    //    }
-    //}
+    if (GameDebug >= 2)
+    {
+        if (playerObject.IsGameOver())  // 　ゲームオーバーなら
+        {
+            DrawFormatStringToHandleAlign(GameWindowWidth / 2, GameWindowHeight / 2, FAlign_AllCenter, Color_LightGreen, KHDot_30_1, "Player HP: %d", playerObject.Get_HP());
+        }
+    }
 
     return;
 }
