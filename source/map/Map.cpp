@@ -235,10 +235,10 @@ void Map::Draw() const
             tileFirstDigit = tile % 10;     // タイルデータの1桁目を取得
             tileSecondDigit = tile / 10;    // タイルデータの2桁目を取得
 
-            //if (tileFirstDigit >= 9 || tileSecondDigit >= 9)    // タイルデータがデータの範囲(0～8)外なら
-            //{
-            //    continue;   // 次のデータに移る
-            //}
+            if (tileFirstDigit >= 9 || tileSecondDigit >= 9)    // タイルデータがデータの範囲(0～8)外なら
+            {
+                continue;   // 次のデータに移る
+            }
 
             /* +++ タイルセット上の位置を計算 +++ */
             // * 横4個, tile == 6の場合
