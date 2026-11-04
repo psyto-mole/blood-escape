@@ -1,6 +1,8 @@
 /* === 文字送り処理のソースファイル ==== */
 
 #include "TextScroll.h"
+#include "GameManager.h"
+#include "Image.h"
 #include "Sound.h"
 
 
@@ -73,10 +75,15 @@ void TextPrinter::Draw(int x, int y, Font_Align align, int color, int fontHandle
 
 	DrawFormatStringToHandleAlign(x, y, align, color, fontHandle, displayText.c_str());		// 文章を表示
 
+	if (IsCurrentMessageFinished())		// 現在の文章が最後まで表示されているなら
+	{
+		DrawGraph(GameWindowWidth / 2, y + 50, imageDownArrow, TRUE);	// 下向きの矢印を描画
+	}
+
 	return;
 }
 
-/* --- 文章を次に進めるメソッド-- - */
+/* --- 文章を次に進めるメソッド --- */
 void TextPrinter::AdvanceText()
 {
 	if (IsAllMessageFinished())		// 全ての文章が表示されているなら
@@ -98,7 +105,7 @@ void TextPrinter::AdvanceText()
 	return;
 }
 
-/* --- 文字送りを飛ばすメソッド-- - */
+/* --- 文字送りを飛ばすメソッド --- */
 void TextPrinter::SkipScroll(const std::string& message)
 {
 	displayPosition = message.size();	// 現在の文章yを最後まで表示する
@@ -106,7 +113,7 @@ void TextPrinter::SkipScroll(const std::string& message)
 	return;
 }
 
-/* --- 文章を変えるメソッド-- - */
+/* --- 文章を変えるメソッド --- */
 void TextPrinter::ChangeText()
 {
 	currentMessage++;	// 次の文章にする
@@ -121,31 +128,31 @@ void TextPrinter::ChangeText()
 	return;
 }
 
-/* --- 現在の文章が最後まで表示されたか-- - */
+/* --- 現在の文章が最後まで表示されたか --- */
 bool TextPrinter::IsCurrentMessageFinished() const
 {
-	if (IsAllMessageFinished())
+	if (IsAllMessageFinished())		// 文章が最後まで表示されている
 	{
-		return true;
+		return true;	// trueを返す
 	}
 
-	if (displayPosition >= messageMatrix[currentMessage].size())
+	if (displayPosition >= messageMatrix[currentMessage].size())	// 表示位置が現在の文章のサイズ以上(現在の文章を)なら
 	{
-		return true;
+		return true;	// trueを返す
 	}
 
-	return false;
+	return false;	// falseを返す
 }
 
-/* --- 全ての文章が最後まで表示されたか-- - */
+/* --- 全ての文章が最後まで表示されたか --- */
 bool TextPrinter::IsAllMessageFinished() const
 {
-	if (messageMatrix.empty() || currentMessage >= messageMatrix.size())
+	if (messageMatrix.empty() || currentMessage >= messageMatrix.size())	// 文章が空または全て表示されたら
 	{
-		return true;
+		return true;	// trueを返す
 	}
 
-	return false;
+	return false;	// falseを返す
 }
 
 /* --- 現在表示されている文章の文章番号を取得するメソッド --- */
