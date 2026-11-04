@@ -42,6 +42,7 @@
 #define PathOfTransparentFloorImage2	".\\image\\TransparentFloor2_32x32.png"
 
 
+/* === チュートリアルシーン === */
 /* +++ ゲームマスターのアニメーション +++ */
 #define GameMasterAnimationPath		".\\image\\GameMaster_96x96.png"
 #define GameMasterAnimationDivX		2
@@ -49,6 +50,11 @@
 #define GameMasterAnimationDivNum	4
 #define GameMasterAnimationSizeX	48
 #define GameMasterAnimationSizeY	48
+
+/* +++ 文字送りの矢印 +++ */
+#define PathOfTextScrollArrow	".\\image\\Arrow_Down_32x32.png"
+
+extern int imageDownArrow;	// 文字送りの際に表示する下向きの矢印の画像ハンドル
 
 
 /* === プレイヤー === */

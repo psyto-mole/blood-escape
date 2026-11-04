@@ -3,6 +3,8 @@
 #include "Image.h"
 
 
+int imageDownArrow;		// 文字送りの際に表示する下向きの矢印の画像ハンドル
+
 int imageKeyA;		// Aキーの画像ハンドル
 int imageKeyS;		// Sキーの画像ハンドル
 int imageKeyUp;		// 上キーの画像ハンドル
@@ -13,12 +15,29 @@ int imageKeyLeft;	// 左キーの画像ハンドル
 /* --- 画像の初期化関数 --- */
 int Image_Init(void)
 {
+	imageDownArrow = LoadGraph(PathOfTextScrollArrow);	// 文字送りの際の下向き矢印の画像の読み込み・ハンドル取得
+
 	imageKeyA = LoadGraph(PathOfImageKeyA);				// Aキーの画像の読み込み・ハンドル取得
 	imageKeyS = LoadGraph(PathOfImageKeyS);				// Sキーの画像の読み込み・ハンドル取得
 	imageKeyUp = LoadGraph(PathOfImageKeyUp);			// 上キーの画像の読み込み・ハンドル取得
 	imageKeyDown = LoadGraph(PathOfImageKeyDown);		// 下キーの画像の読み込み・ハンドル取得
 	imageKeyRight = LoadGraph(PathOfImageKeyRight);		// 右キーの画像の読み込み・ハンドル取得
 	imageKeyLeft = LoadGraph(PathOfImageKeyLeft);		// 左キーの画像の読み込み・ハンドル取得
+
+
+	if (imageDownArrow == -1)	// 文字送りの下向き矢印の画像の読み込みに失敗したら
+	{
+		// エラーメッセージの表示
+		MessageBox(
+			GetMainWindowHandle(),
+			"Image.cpp : Init() : Failed load image of Down Arrow",
+			"Load Error",
+			MB_OK
+		);
+
+		return -1;	// エラーで終了(-1を返す)
+	}
+
 
 	if (imageKeyA == -1)	// Aキーの画像の読み込みに失敗したら
 	{
@@ -104,6 +123,8 @@ int Image_Init(void)
 /* --- 画像の終了処を行う理関数 --- */
 void Image_End()
 {
+	DeleteGraph(imageDownArrow);	// Aキー画像の削除(メモリの解放)
+
 	DeleteGraph(imageKeyA);			// Aキー画像の削除(メモリの解放)
 	DeleteGraph(imageKeyS);			// Sキー画像の削除(メモリの解放)
 	DeleteGraph(imageKeyUp);		// 上キー画像の削除(メモリの解放)
