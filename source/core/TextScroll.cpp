@@ -2,6 +2,8 @@
 
 #include "TextScroll.h"
 #include "GameManager.h"
+#include "Color.h"
+#include "Font.h"
 #include "Image.h"
 #include "Sound.h"
 
@@ -12,8 +14,11 @@ TextPrinter::TextPrinter()
 	currentMessage = 0;		// 現在表示している文章番号の初期化
 	displayPosition = 0;	// 表示するバイト数の初期化
 
-	timer = 0;				// 文字送り用タイマーの初期化
+	scrollTimer = 0;		// 文字送り用タイマーの初期化
 	scrollInterval = 5;		// 文字送りの間隔の初期化
+
+	arrowHeight = 0;	// 下向き矢印の高さを初期化
+	arrowTimer = 0;		// 下向き矢印のタイマーを初期化
 }
 
 /* --- 文章を設定するメソッド-- - */
@@ -24,7 +29,7 @@ void TextPrinter::SetMessages(const std::vector<std::string>& messages)
 	currentMessage = 0;		// 表示する文章を最初に戻す
 	displayPosition = 0;	// 表示するバイト数を初期化
 
-	timer = 0;	// タイマーを初期化
+	scrollTimer = 0;	// タイマーを初期化
 
 	return;
 }
@@ -39,16 +44,18 @@ void TextPrinter::Update()
 
 	if (IsCurrentMessageFinished())		// 現在の文章が最後まで表示されている
 	{
+		UpdateDownArrow();	// 下向き矢印を更新
+
 		return;		// 何もせずに処理を終了
 	}
 
-	timer++;	// タイマーを1加算
+	scrollTimer++;	// タイマーを1加算
 
-	if (timer >= scrollInterval)	// タイマー(経過フレーム)が文字送りの間隔に達したら
+	if (scrollTimer >= scrollInterval)	// タイマー(経過フレーム)が文字送りの間隔に達したら
 	{
 		displayPosition += GetCharacterByte(displayPosition);	// 現在表示している文字のバイト数だけ進める
 	
-		timer = 0;	// タイマーを0に戻す
+		scrollTimer = 0;	// タイマーを0に戻す
 
 		Sound_Play(SE_TextScroll);	// 文字送りのSEを再生
 	}
@@ -77,7 +84,12 @@ void TextPrinter::Draw(int x, int y, Font_Align align, int color, int fontHandle
 
 	if (IsCurrentMessageFinished())		// 現在の文章が最後まで表示されているなら
 	{
-		DrawGraph(GameWindowWidth / 2, y + 50, imageDownArrow, TRUE);	// 下向きの矢印を描画
+		DrawGraph(GameWindowWidth / 2, y + 50 + arrowHeight, imageDownArrow, TRUE);		// 下向きの矢印を描画
+
+		/*if (GameDebug >= 2)
+		{
+			DrawFormatStringToHandleAlign(GameWindowWidth / 2, y + 50 + arrowHeight, FAlign_AllCenter, Color_Green, KHDot_20_1, "Arrow height : %d", arrowHeight);
+		}*/
 	}
 
 	return;
@@ -122,9 +134,37 @@ void TextPrinter::ChangeText()
 	{
 		displayPosition = 0;	// 表示する位置を最初に戻す
 
-		timer = 0;	// タイマーをリセット
+		scrollTimer = 0;	// タイマーをリセット
 	}
 
+	return;
+}
+
+/* --- 下向き矢印のを更新するメソッド --- */
+void TextPrinter::UpdateDownArrow()
+{
+	if (arrowTimer >= DownArrowMoveInterval)	// タイマーの値が矢印の動く間隔を超えたなら
+	{
+		arrowHeight += DownArrowMoveDistance;	// 矢印の高さを1ドット動かす
+
+		if (arrowHeight > DownArrowHeightMax)	// 矢印の高さが最大を超えたら
+		{
+			arrowHeight = 0;	// 高さを元に戻す
+		}
+
+		arrowTimer = 0;		// タイマーをリセット
+	}
+	else
+	{
+		arrowTimer++;	// タイマーを加算
+	}
+
+	return;
+}
+
+/* --- 下向き矢印を動かすメソッド --- */
+void TextPrinter::MoveDownArrow()
+{
 	return;
 }
 
