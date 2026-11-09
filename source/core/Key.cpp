@@ -92,17 +92,17 @@ int GetInputVector()
 	// Å@ Å© = 4
 	// Å@ Å® + Å™ = 9
 	// 
-	if (Key_Check_Press(KEY_INPUT_DOWN))
+	if (Key_Check_Press(KEY_INPUT_DOWN) || Key_Check_Press(KEY_INPUT_S))
 	{
-		if (Key_Check_Press(KEY_INPUT_LEFT))
+		if (Key_Check_Press(KEY_INPUT_LEFT) || Key_Check_Press(KEY_INPUT_A))
 		{
 			return 1;
 		}
-		else if (Key_Check_Press(KEY_INPUT_RIGHT))
+		else if (Key_Check_Press(KEY_INPUT_RIGHT) || Key_Check_Press(KEY_INPUT_D))
 		{
 			return 3;
 		}
-		else if (Key_Check_Press(KEY_INPUT_UP))
+		else if (Key_Check_Press(KEY_INPUT_UP) || Key_Check_Press(KEY_INPUT_W))
 		{
 			return 5;
 		}
@@ -111,13 +111,13 @@ int GetInputVector()
 			return 2;
 		}
 	}
-	else if (Key_Check_Press(KEY_INPUT_UP))
+	else if (Key_Check_Press(KEY_INPUT_UP) || Key_Check_Press(KEY_INPUT_W))
 	{
-		if (Key_Check_Press(KEY_INPUT_LEFT))
+		if (Key_Check_Press(KEY_INPUT_LEFT) || Key_Check_Press(KEY_INPUT_A))
 		{
 			return 7;
 		}
-		else if (Key_Check_Press(KEY_INPUT_RIGHT))
+		else if (Key_Check_Press(KEY_INPUT_RIGHT) || Key_Check_Press(KEY_INPUT_D))
 		{
 			return 9;
 		}
@@ -126,9 +126,9 @@ int GetInputVector()
 			return 8;
 		}
 	}
-	else if (Key_Check_Press(KEY_INPUT_LEFT))
+	else if (Key_Check_Press(KEY_INPUT_LEFT) || Key_Check_Press(KEY_INPUT_A))
 	{
-		if (Key_Check_Press(KEY_INPUT_RIGHT))
+		if (Key_Check_Press(KEY_INPUT_RIGHT) || Key_Check_Press(KEY_INPUT_D))
 		{
 			return 5;
 		}
@@ -137,7 +137,7 @@ int GetInputVector()
 			return 4;
 		}
 	}
-	else if(Key_Check_Press(KEY_INPUT_RIGHT))
+	else if(Key_Check_Press(KEY_INPUT_RIGHT) || Key_Check_Press(KEY_INPUT_D))
 	{
 		return 6;
 	}
