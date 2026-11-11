@@ -41,8 +41,9 @@
 40,TransparentFloor,17,19,1,-1
 41,Bandage,37,4,1,-1
 42,BloodPack,31,17,1,-1
-43,Switch,31,4,1,45
-44,Switch,23,18,1,46
-45,Door,31,14,1,-1
-46,Door,37,14,1,-1
-47,GoalPoint,37,17,1,-1
+43,BloodPack,26,18,1,-1
+44,Switch,31,4,1,46
+45,Switch,23,18,1,47
+46,Door,31,14,1,-1
+47,Door,37,14,1,-1
+48,GoalPoint,37,17,1,-1
