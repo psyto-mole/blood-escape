@@ -54,8 +54,8 @@
 #define PlayerInteractRextHeight	32	// プライヤーのインタラクト判定の高さ
 
 /* +++ プレイヤーUI +++ */
-#define PlayerHPBarCenterX	(GameWindowWidth / 2 + 500)		// プレイヤーのHPバーの中心のX座標
-#define PlayerHPBarCenterY	200								// プレイヤーのHPバーの中心のY座標
+#define PlayerHPBarCenterX	(GameWindowWidth / 2)		// プレイヤーのHPバーの中心のX座標
+#define PlayerHPBarCenterY	(GameWindowHeight - 60)		// プレイヤーのHPバーの中心のY座標
 
 #define PlayerHPBarFrameWidth	504		// プレイヤーのHPバーの外枠の幅
 #define PlayerHPBarFrameHeight	54		// プレイヤーのHPバーの外枠の高さ
