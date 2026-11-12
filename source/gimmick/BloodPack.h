@@ -6,7 +6,7 @@
 
 
 #define BloodPackStateMax		2	// 輸血パックの状態の種類
-#define BloodPackTransfusion	15	// 輸血(回復)の量
+#define BloodPackTransfusion	30	// 輸血(回復)の量
 
 /* --- 輸血パッククラス(ContactGimmickクラスの派生クラス) --- */
 class BloodPack : public ContactGimmick
