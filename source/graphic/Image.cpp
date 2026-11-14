@@ -5,8 +5,12 @@
 
 int imageDownArrow;		// 文字送りの際に表示する下向きの矢印の画像ハンドル
 
+int imageKeyE;		// Eキーの画像ハンドル
+int imageKeyQ;		// Qキーの画像ハンドル
+int imageKeyW;		// Wキーの画像ハンドル
 int imageKeyA;		// Aキーの画像ハンドル
 int imageKeyS;		// Sキーの画像ハンドル
+int imageKeyD;		// Dキーの画像ハンドル
 int imageKeyUp;		// 上キーの画像ハンドル
 int imageKeyDown;	// 下キーの画像ハンドル
 int imageKeyRight;	// 右キーの画像ハンドル
@@ -17,8 +21,12 @@ int Image_Init(void)
 {
 	imageDownArrow = LoadGraph(PathOfTextScrollArrow);	// 文字送りの際の下向き矢印の画像の読み込み・ハンドル取得
 
+	imageKeyE = LoadGraph(PathOfImageKeyE);				// Eキーの画像の読み込み・ハンドル取得
+	imageKeyQ = LoadGraph(PathOfImageKeyQ);				// Qキーの画像の読み込み・ハンドル取得
+	imageKeyW = LoadGraph(PathOfImageKeyW);				// Wキーの画像の読み込み・ハンドル取得
 	imageKeyA = LoadGraph(PathOfImageKeyA);				// Aキーの画像の読み込み・ハンドル取得
 	imageKeyS = LoadGraph(PathOfImageKeyS);				// Sキーの画像の読み込み・ハンドル取得
+	imageKeyD = LoadGraph(PathOfImageKeyD);				// Dキーの画像の読み込み・ハンドル取得
 	imageKeyUp = LoadGraph(PathOfImageKeyUp);			// 上キーの画像の読み込み・ハンドル取得
 	imageKeyDown = LoadGraph(PathOfImageKeyDown);		// 下キーの画像の読み込み・ハンドル取得
 	imageKeyRight = LoadGraph(PathOfImageKeyRight);		// 右キーの画像の読み込み・ハンドル取得
@@ -38,6 +46,44 @@ int Image_Init(void)
 		return -1;	// エラーで終了(-1を返す)
 	}
 
+	if (imageKeyE == -1)	// Eキーの画像の読み込みに失敗したら
+	{
+		// エラーメッセージの表示
+		MessageBox(
+			GetMainWindowHandle(),
+			"Image.cpp : Init() : Failed load image of key E",
+			"Load Error",
+			MB_OK
+		);
+
+		return -1;	// エラーで終了(-1を返す)
+	}
+
+	if (imageKeyQ == -1)	// Qキーの画像の読み込みに失敗したら
+	{
+		// エラーメッセージの表示
+		MessageBox(
+			GetMainWindowHandle(),
+			"Image.cpp : Init() : Failed load image of key Q",
+			"Load Error",
+			MB_OK
+		);
+
+		return -1;	// エラーで終了(-1を返す)
+	}
+
+	if (imageKeyW == -1)	// Wキーの画像の読み込みに失敗したら
+	{
+		// エラーメッセージの表示
+		MessageBox(
+			GetMainWindowHandle(),
+			"Image.cpp : Init() : Failed load image of key W",
+			"Load Error",
+			MB_OK
+		);
+
+		return -1;	// エラーで終了(-1を返す)
+	}
 
 	if (imageKeyA == -1)	// Aキーの画像の読み込みに失敗したら
 	{
@@ -58,6 +104,19 @@ int Image_Init(void)
 		MessageBox(
 			GetMainWindowHandle(),
 			"Image.cpp : Init() : Failed load image of key S",
+			"Load Error",
+			MB_OK
+		);
+
+		return -1;	// エラーで終了(-1を返す)
+	}
+
+	if (imageKeyD == -1)	// Dキーの画像の読み込みに失敗したら
+	{
+		// エラーメッセージの表示
+		MessageBox(
+			GetMainWindowHandle(),
+			"Image.cpp : Init() : Failed load image of key D",
 			"Load Error",
 			MB_OK
 		);
@@ -125,8 +184,12 @@ void Image_End()
 {
 	DeleteGraph(imageDownArrow);	// Aキー画像の削除(メモリの解放)
 
+	DeleteGraph(imageKeyE);			// Eキー画像の削除(メモリの解放)
+	DeleteGraph(imageKeyQ);			// Qキー画像の削除(メモリの解放)
+	DeleteGraph(imageKeyW);			// Wキー画像の削除(メモリの解放)
 	DeleteGraph(imageKeyA);			// Aキー画像の削除(メモリの解放)
 	DeleteGraph(imageKeyS);			// Sキー画像の削除(メモリの解放)
+	DeleteGraph(imageKeyD);			// Dキー画像の削除(メモリの解放)
 	DeleteGraph(imageKeyUp);		// 上キー画像の削除(メモリの解放)
 	DeleteGraph(imageKeyDown);		// 下キー画像の削除(メモリの解放)
 	DeleteGraph(imageKeyRight);		// 右キー画像の削除(メモリの解放)

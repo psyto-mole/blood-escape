@@ -72,15 +72,23 @@ extern int imageDownArrow;	// 文字送りの際に表示する下向きの矢印の画像ハンドル
 
 /* === メニューで使用する画像 === */
 /* +++ 操作方法 +++ */
+#define PathOfImageKeyE		".\\image\\Key_E_32x32.png"
+#define PathOfImageKeyQ		".\\image\\Key_Q_32x32.png"
+#define PathOfImageKeyW		".\\image\\Key_W_32x32.png"
 #define PathOfImageKeyA		".\\image\\Key_A_32x32.png"
 #define PathOfImageKeyS		".\\image\\Key_S_32x32.png"
+#define PathOfImageKeyD		".\\image\\Key_D_32x32.png"
 #define PathOfImageKeyUp	".\\image\\Key_Up_32x32.png"
 #define PathOfImageKeyDown	".\\image\\Key_Down_32x32.png"
 #define PathOfImageKeyRight	".\\image\\Key_Right_32x32.png"
 #define PathOfImageKeyLeft	".\\image\\Key_Left_32x32.png"
 
+extern int imageKeyE;		// Eキーの画像ハンドル
+extern int imageKeyQ;		// Qキーの画像ハンドル
+extern int imageKeyW;		// Wキーの画像ハンドル
 extern int imageKeyA;		// Aキーの画像ハンドル
 extern int imageKeyS;		// Sキーの画像ハンドル
+extern int imageKeyD;		// Dキーの画像ハンドル
 extern int imageKeyUp;		// 上キーの画像ハンドル
 extern int imageKeyDown;	// 下キーの画像ハンドル
 extern int imageKeyRight;	// 右キーの画像ハンドル
