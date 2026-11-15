@@ -330,34 +330,30 @@ void MenuWindow::Draw()
 		/* +++ 操作方法の表示の場合 +++ */
 
 		/* +++ インタラクトの説明 +++ */
-		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY - 200), 96, 96, imageKeyA, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY - 350), 96, 96, imageKeyE, FALSE);
 
-		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY - 200, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailInteractKey);
-		
-		if (GameDebug >= 2)
-		{
-			DrawLine(MenuWindowCenterX - 300, MenuWindowCenterY - 200, MenuWindowCenterX, MenuWindowCenterY - 200, Color_Green, 2);
-		}
+		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY - 350, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailInteractKey);
 
 
 		/* +++ 自傷の説明 +++ */
-		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY - 50), 96, 96, imageKeyS, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY - 200), 96, 96, imageKeyQ, FALSE);
 
-		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY - 50, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailSelfHarmKey);
-
-		if (GameDebug >= 2)
-		{
-			DrawLine(MenuWindowCenterX - 300, MenuWindowCenterY - 50, MenuWindowCenterX, MenuWindowCenterY - 50, Color_Green, 2);
-		}
+		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY - 200, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailSelfHarmKey);
 
 
 		/* +++ 移動方法の説明 +++ */
-		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY + 100), 96, 96, imageKeyUp, FALSE);
-		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY + 200), 96, 96, imageKeyDown, FALSE);
-		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 400, MenuWindowCenterY + 200), 96, 96, imageKeyLeft, FALSE);
-		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 200, MenuWindowCenterY + 200), 96, 96, imageKeyRight, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY), 96, 96, imageKeyUp, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY + 100), 96, 96, imageKeyDown, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 400, MenuWindowCenterY + 100), 96, 96, imageKeyLeft, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 200, MenuWindowCenterY + 100), 96, 96, imageKeyRight, FALSE);
 
-		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY + 150, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailMoveKey);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY + 300), 96, 96, imageKeyW, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 300, MenuWindowCenterY + 400), 96, 96, imageKeyS, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 400, MenuWindowCenterY + 400), 96, 96, imageKeyA, FALSE);
+		DrawExtendGraphOnPoint(GetPoint(MenuWindowCenterX - 200, MenuWindowCenterY + 400), 96, 96, imageKeyD, FALSE);
+
+		DrawFormatStringToHandleAlign(MenuWindowCenterX - 300, MenuWindowCenterY + 200, FAlign_AllCenter, Color_White, KHDot_30_1, "%s", TermsOR);
+		DrawFormatStringToHandleAlign(MenuWindowCenterX - 100, MenuWindowCenterY + 200, FAlign_LeftCenter, Color_White, KHDot_30_1, "%s", DetailMoveKey);
 
 
 		break;
