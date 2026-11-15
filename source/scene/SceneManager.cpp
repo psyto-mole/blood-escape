@@ -118,6 +118,19 @@ void SceneManager::Draw()
     {
         menuManager.Draw();   // メニューの描画メソッドを実行
 
+        if (GameDebug >= 4)
+        {
+            for (int i = 0; i < GameWindowHeight; i += 50)
+            {
+                DrawLine(0, i, GameWindowWidth + 1, i, Color_Green, 1);
+            }
+
+            for (int i = 0; i < GameWindowWidth; i += 50)
+            {
+                DrawLine(i, 0, i, GameWindowHeight + 1, Color_Green, 1);
+            }
+        }
+
         return;     // シーンの描画は行わない
     }
     else
@@ -127,6 +140,19 @@ void SceneManager::Draw()
         fadeManager.FadeDraw();     // フェードの描画を行う
 
         menuManager.Draw();   // メニューの描画メソッドを実行
+
+        if (GameDebug >= 4)
+        {
+            for (int i = 0; i < GameWindowHeight; i += 50)
+            {
+                DrawLine(0, i, GameWindowWidth + 1, i, Color_Green, 1);
+            }
+
+            for (int i = 0; i < GameWindowWidth; i += 50)
+            {
+                DrawLine(i, 0, i, GameWindowHeight + 1, Color_Green, 1);
+            }
+        }
     }
 
     return;
