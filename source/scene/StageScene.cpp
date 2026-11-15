@@ -96,7 +96,7 @@ void StageScene::Update()
 
     if (GameDebug >= 1)
     {
-        if (Key_Check_Click(KEY_INPUT_N))
+        if (Key_Check_Click(KEY_INPUT_RETURN))  // エンターキーが押されたら
         {
             transition.transitionType = TransitionType::ChangeScene;    // 遷移の状態をシーン切り替えにする
 
@@ -139,7 +139,7 @@ void StageScene::Update()
 
     if (GameDebug >= 1)
     {
-        if (Key_Check_Click(KEY_INPUT_G))  // ゲームオーバーになったら
+        if (Key_Check_Click(KEY_INPUT_SPACE))  // スペースキーが押されたら
         {
             transition.transitionType = TransitionType::ChangeScene;    // 遷移の状態をシーン切り替えにする
 
