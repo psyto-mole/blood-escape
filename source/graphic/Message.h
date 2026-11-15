@@ -28,8 +28,13 @@ extern MessagePattern displayMessagePattern;
 #define ParticleHA	"は"
 
 
+/* +++ 条件 +++ */
+#define TermsOR	"or"	// 条件「or」
+
+
 /* +++ 「back」ボタン +++ */
 #define BackButtonText	"<< メニューTOP"	// 「戻る」ボタンのテキスト
+
 
 
 /* === プレイヤー === */
