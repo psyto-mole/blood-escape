@@ -95,6 +95,23 @@ extern int imageKeyRight;	// 右キーの画像ハンドル
 extern int imageKeyLeft;	// 左キーの画像ハンドル
 
 
+/* --- 描画の向きの列挙型 --- */
+//enum class DrawDirection
+//{
+//
+//};
+
+/* --- 描画の基準点の列挙型 --- */
+enum class DrawPivot
+{
+	Center,
+	Top,
+	Bottom,
+	Left,
+	Right
+};
+
+
 extern int Image_Init(void);	// 画像の初期化関数
 extern void Image_End(void);	// 画像の終了処を行う理関数
 
