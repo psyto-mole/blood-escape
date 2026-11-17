@@ -96,19 +96,26 @@ extern int imageKeyLeft;	// 左キーの画像ハンドル
 
 
 /* --- 描画の向きの列挙型 --- */
-//enum class DrawDirection
-//{
-//
-//};
+enum class DrawDirection
+{
+	Up,		// 上向き
+	Down,	// 下向き
+	Left,	// 左向き
+	Right	// 右向き
+};
 
 /* --- 描画の基準点の列挙型 --- */
 enum class DrawPivot
 {
-	Center,
-	Top,
-	Bottom,
-	Left,
-	Right
+	Center,			// 中心
+	Left,			// 左側
+	Right,			// 右側
+	UpperLeft,		// 左上
+	UpperCenter,	// 上側中央
+	UpperRight,		// 右上
+	BottomLeft,		// 左下
+	BottomCenter,	// 下側中央
+	BottomRight		// 右下
 };
 
 
