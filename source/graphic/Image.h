@@ -63,8 +63,8 @@ extern int imageDownArrow;	// 文字送りの際に表示する下向きの矢印の画像ハンドル
 #define PlayerAnimationDivX		3
 #define PlayerAnimationDivY		3
 #define PlayerAnimationDivNum	9
-#define PlayerAnimationSizeX	32
-#define PlayerAnimationSizeY	32
+#define PlayerAnimationSizeX	48
+#define PlayerAnimationSizeY	48
 
 /* +++ プレイヤーのUI +++ */
 #define PathOfBleedingUI	".\\image\\Bleeding_32x32.png"

@@ -333,18 +333,21 @@ void Player::PlayerAnimation()
 	case 1:
 		/* +++ 1方向(左下)なら +++ */
 
-		DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[4], TRUE);
+		DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::Flip_Horizontally, DrawPivot::BottomCenter, playerAnimation[4], TRUE);
+		//DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[4], TRUE);
 		break;
 	case 2:
 		/* +++ 2方向(下)なら +++ */
 
 		if (isBleeding)
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[3], TRUE);
+			DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[3], TRUE);
+			//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[3], TRUE);
 		}
 		else
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[2], TRUE);
+			DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[2], TRUE);
+			//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[2], TRUE);
 		}
 		break;
 	case 3:
@@ -352,50 +355,58 @@ void Player::PlayerAnimation()
 
 		if (isBleeding)
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[5], TRUE);
+			DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[5], TRUE);
+			//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[5], TRUE);
 		}
 		else
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[4], TRUE);
+			DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[4], TRUE);
+			//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[4], TRUE);
 		}
 		break;
 	case 4:
 		/* +++ 4方向(左)なら +++ */
 
-		DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[6], TRUE);
+		DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::Flip_Horizontally, DrawPivot::BottomCenter, playerAnimation[6], TRUE);
+		//DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[6], TRUE);
 		break;
 	case 5:
 		/* +++ 5方向(ニュートラル)なら +++ */
 
 		if (isBleeding)
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[1], TRUE);
+			DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[1], TRUE);
+			//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[1], TRUE);
 		}
 		else
 		{
-			DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[0], TRUE);
+			DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[0], TRUE);
+			//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[0], TRUE);
 		}
 		break;
 	case 6:
 		/* +++ 6方向(右)なら +++ */
 
-		
-		DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[6], TRUE);
+		DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[6], TRUE);
+		//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[6], TRUE);
 		break;
 	case 7:
 		/* +++ 7方向(左上)なら +++ */
 
-		DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[7], TRUE);
+		DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::Flip_Horizontally, DrawPivot::BottomCenter, playerAnimation[7], TRUE);
+		//DrawTurnGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[7], TRUE);
 		break;
 	case 8:
 		/* +++ 8方向(上)なら +++ */
 
-		DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[8], TRUE);
+		DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[8], TRUE);
+		//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[8], TRUE);
 		break;
 	case 9:
 		/* +++ 9方向(右上)なら +++ */
 
-		DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[7], TRUE);
+		DrawExtendGraphWithPivotAndFlip(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, DrawFlip::None, DrawPivot::BottomCenter, playerAnimation[7], TRUE);
+		//DrawGraphOnPoint(characterPosition, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation[7], TRUE);
 		break;
 	default:
 		break;
