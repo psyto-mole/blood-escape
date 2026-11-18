@@ -240,3 +240,131 @@ void DrawExtendGraphOnPoint(POINT center, int width, int height, int imageHandle
 
 	return;
 }
+
+/* --- ‰æ‘œ‚ğŒü‚«‚ğ”½‰f‚µ‚ÄŠg‘åEk¬‚µ‚Ä•`‰æ‚·‚éŠÖ” --- */
+void DrawExtendGraphWithFlip(POINT center, int width, int height, DrawFlip flip, int imageHandle, int transFlag)
+{
+	int top, bottom, left, right;	// ¶ãA‰E‰º‚ÌXYÀ•W
+
+	/* +++ •`‰æ‚ÌŒü‚«‚É‰‚¶‚Äˆ—‚ğ•Ï‚¦‚é +++ */
+	switch (flip)
+	{
+	case DrawFlip::None:
+		/* +++ ”½“]‚È‚µ‚Ìê‡ +++ */
+
+		left = center.x - width;
+		top = center.y - height;
+		right = center.x + width + 1;
+		bottom = center.y + height + 1;
+		break;
+	case DrawFlip::Flip_Vertically:
+		/* +++ ã‰º”½“]‚Ìê‡ +++ */
+
+		left = center.x - width;
+		top = center.y + height;
+		right = center.x + width + 1;
+		bottom = center.y - height + 1;
+		break;
+	case DrawFlip::Flip_Horizontally:
+		/* +++ ¶‰E”½“]‚Ìê‡ +++ */
+
+		left = center.x + width;
+		top = center.y - height;
+		right = center.x - width + 1;
+		bottom = center.y + height + 1;
+		break;
+	case DrawFlip::Flip_All:
+		/* +++ ã‰º¶‰E”½“]‚Ìê‡ +++ */
+
+		left = center.x + width;
+		top = center.y + height;
+		right = center.x - width + 1;
+		bottom = center.y - height + 1;
+		break;
+	default:
+
+		left = center.x - width;
+		top = center.y - height;
+		right = center.x + width + 1;
+		bottom = center.y + height + 1;
+		break;
+	}
+
+	DrawExtendGraph(left, top, right, bottom, imageHandle, transFlag);	// ‰æ‘œ‚ğ•`‰æ
+
+	return;
+}
+
+/* --- ƒsƒ{ƒbƒg‚ÆŒü‚«‚ğŒ³‚É‰æ‘œ‚ğŠg‘åEk¬‚µ‚Ä•`‰æ‚·‚éŠÖ” --- */
+void DrawExtendGraphWithPivotAndDirection(POINT center, int width, int height, DrawFlip flip, DrawPivot pivot, int imageHandle, int transFlag)
+{
+	POINT newCenter;
+
+	/* +++ ƒsƒ{ƒbƒg(•`‰æ‚ÌŠî€“_)‚É‰‚¶‚Äˆ—‚ğ•Ï‚¦‚é +++ */
+	switch (pivot)
+	{
+	case DrawPivot::UpperLeft:
+		/* +++ ¶ã‚Ìê‡ +++ */
+
+		newCenter.x = center.x + width;
+		newCenter.y = center.y + height;
+		break;
+	case DrawPivot::UpperCenter:
+		/* +++ ã‘¤’†‰›‚Ìê‡ +++ */
+
+		newCenter.x = center.x;
+		newCenter.y = center.y + height;
+		break;
+	case DrawPivot::UpperRight:
+		/* +++ ‰Eã‚Ìê‡ +++ */
+
+		newCenter.x = center.x - width;
+		newCenter.y = center.y + height;
+		break;
+	case DrawPivot::Left:
+		/* +++ ¶‚Ìê‡ +++ */
+
+		newCenter.x = center.x + width;
+		newCenter.y = center.y;
+		break;
+	case DrawPivot::Center:
+		/* +++ ’†‰›‚Ìê‡ +++ */
+
+		newCenter.x = center.x;
+		newCenter.y = center.y;
+		break;
+	case DrawPivot::Right:
+		/* +++ ‰E‚Ìê‡ +++ */
+
+		newCenter.x = center.x - width;
+		newCenter.y = center.y;
+		break;
+	case DrawPivot::BottomLeft:
+		/* +++ ¶‰º‚Ìê‡ +++ */
+
+		newCenter.x = center.x + width;
+		newCenter.y = center.y - height;
+		break;
+	case DrawPivot::BottomCenter:
+		/* +++ ‰º‘¤’†‰›‚Ìê‡ +++ */
+
+		newCenter.x = center.x;
+		newCenter.y = center.y - height;
+		break;
+	case DrawPivot::BottomRight:
+		/* +++ ‰E‰º‚Ìê‡ +++ */
+
+		newCenter.x = center.x - width;
+		newCenter.y = center.y - height;
+		break;
+	default:
+
+		newCenter.x = center.x;
+		newCenter.y = center.y;
+		break;
+	}
+
+	DrawExtendGraphWithFlip(newCenter, width, height, flip, imageHandle, transFlag);
+
+	return;
+}

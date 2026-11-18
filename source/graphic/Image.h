@@ -96,12 +96,12 @@ extern int imageKeyLeft;	// ¶ƒL[‚Ì‰æ‘œƒnƒ“ƒhƒ‹
 
 
 /* --- •`‰æ‚ÌŒü‚«‚Ì—ñ‹“Œ^ --- */
-enum class DrawDirection
+enum class DrawFlip
 {
-	Up,		// ãŒü‚«
-	Down,	// ‰ºŒü‚«
-	Left,	// ¶Œü‚«
-	Right	// ‰EŒü‚«
+	None,				// ”½“]‚È‚µ
+	Flip_Vertically,	// ã‰º”½“]
+	Flip_Horizontally,	// ¶‰E”½“]
+	Flip_All			// ã‰º¶‰E”½“]
 };
 
 /* --- •`‰æ‚ÌŠî€“_‚Ì—ñ‹“Œ^ --- */
@@ -122,6 +122,8 @@ enum class DrawPivot
 extern int Image_Init(void);	// ‰æ‘œ‚Ì‰Šú‰»ŠÖ”
 extern void Image_End(void);	// ‰æ‘œ‚ÌI—¹ˆ‚ğs‚¤—ŠÖ”
 
-extern void DrawGraphOnPoint(POINT center, int width, int height, int imageHandle, int transFlag);			// ‰æ‘œ‚ğ’†SÀ•W‚ÉŠî‚Ã‚«•`‰æ
-extern void DrawTurnGraphOnPoint(POINT center, int width, int height, int imageHandle, int transFlag);		// ‰æ‘œ‚ğ’†SÀ•W‚ÉŠî‚Ã‚«”½“]‚µ‚Ä•`‰æ
-extern void DrawExtendGraphOnPoint(POINT center, int width, int height, int imageHandle, int transFlag);	// ‰æ‘œ‚ğ’†SÀ•W‚ğ‚à‚Æ‚ÉŠg‘åEk¬•`‰æ‚·‚éŠÖ”
+extern void DrawGraphOnPoint(POINT center, int width, int height, int imageHandle, int transFlag);														// ‰æ‘œ‚ğ’†SÀ•W‚ÉŠî‚Ã‚«•`‰æ
+extern void DrawTurnGraphOnPoint(POINT center, int width, int height, int imageHandle, int transFlag);													// ‰æ‘œ‚ğ’†SÀ•W‚ÉŠî‚Ã‚«”½“]‚µ‚Ä•`‰æ
+extern void DrawExtendGraphOnPoint(POINT center, int width, int height, int imageHandle, int transFlag);												// ‰æ‘œ‚ğ’†SÀ•W‚ğ‚à‚Æ‚ÉŠg‘åEk¬•`‰æ‚·‚éŠÖ”
+extern void DrawExtendGraphWithFlip(POINT center, int width, int height, DrawFlip flip, int imageHandle, int transFlag);								// ‰æ‘œ‚ğŒü‚«‚ğ”½‰f‚µ‚ÄŠg‘åEk¬‚µ‚Ä•`‰æ‚·‚éŠÖ”
+extern void DrawExtendGraphWithPivotAndDirection(POINT center, int width, int height, DrawFlip flip, DrawPivot pivot, int imageHandle, int transFlag);	// ƒsƒ{ƒbƒg‚ÆŒü‚«‚ğ”½‰f‚µ‚Ä‰æ‘œ‚ğŠg‘åEk¬‚µ‚Ä•`‰æ‚·‚éŠÖ”
