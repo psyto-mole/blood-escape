@@ -50,8 +50,8 @@
 
 /* === ステージシーン === */
 /* +++ プレイヤー +++ */
-#define PlayerInteractRextWidth		32	// プライヤーのインタラクト判定の幅
-#define PlayerInteractRextHeight	32	// プライヤーのインタラクト判定の高さ
+#define PlayerInteractRectWidth		48	// プライヤーのインタラクト判定の幅
+#define PlayerInteractRectHeight	48	// プライヤーのインタラクト判定の高さ
 
 /* +++ プレイヤーUI +++ */
 #define PlayerHPBarCenterX	(GameWindowWidth / 2)		// プレイヤーのHPバーの中心のX座標
