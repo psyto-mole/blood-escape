@@ -8,7 +8,7 @@
 /* === メニュー === */
 /* +++ メニュータブ +++ */
 #define MenuTabCenterX		(GameWindowWidth - 150)
-#define MenuTabCenterY		(GameWindowHeight - 100)
+#define MenuTabCenterY		(GameWindowHeight - 50)
 #define MenuTabFrameWidth	200
 #define MenuTabFrameHeight	50
 #define MenuTabInsideWidth	(MenuTabFrameWidth - 4)
