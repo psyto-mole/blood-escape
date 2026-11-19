@@ -63,9 +63,9 @@ extern MessagePattern displayMessagePattern;
 #define DetailMenuWindowBackMenu	"メニューを閉じゲームに戻ります"
 
 /* +++ 操作説明 +++ */
-#define DetailInteractKey	"ギミックを操作する"						// インタラクトの説明文
-#define DetailSelfHarmKey	"自傷し血を必要とするギミックを起動する"	// 自傷の説明文
-#define DetailMoveKey		"キャラクターの移動に用いる"				// の説明文
+#define DetailInteractKey	"枠内のギミックを操作する"						// インタラクトの説明文
+#define DetailSelfHarmKey	"枠内の自傷し血を必要とするギミックを起動する"	// 自傷の説明文
+#define DetailMoveKey		"キャラクターの移動に用いる"					// の説明文
 
 /* +++ ゲームの終了 +++ */
 #define QuestionGameEnd		"ゲームを終了しますか?"
