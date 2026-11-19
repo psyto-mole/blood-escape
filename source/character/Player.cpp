@@ -25,7 +25,7 @@ Player::Player()
 	isBleeding = false;
 
 	inputVector = 5;			// 入力方向を5(ニュートラル)に設定
-	pastFacingDirection = 5;	// プレイヤーが前に向いていた向きを5に設定
+	pastFacingDirection = 2;	// プレイヤーが前に向いていた向きを5に設定
 
 	/* +++ アニメーションの画像ハンドルを初期化 +++ */
 	for (int i = 0; i < PlayerAnimationDivNum; i++)
@@ -45,11 +45,11 @@ int Player::Init(POINT startPosition)
 	bleedingElapseFrame = BleedingInterval;		// 出血状態になった際にすぐにダメージを受けるように経過時間を設定
 
 	inputVector = 5;			// 入力方向を5(ニュートラル)に設定
-	pastFacingDirection = 5;	// プレイヤーが前に向いていた向きを5に設定
+	pastFacingDirection = 2;	// プレイヤーが前に向いていた向きを2に設定
 
 	characterPosition = startPosition;	// プレイヤーの座標をスタート地点の座標にする
 
-	interactCollider = GetRectOnPoint(characterPosition.x, characterPosition.y, PlayerInteractRextWidth, PlayerInteractRextHeight);		// インタラクトの判定を初期化
+	interactCollider = GetRectOnPoint(characterPosition.x, characterPosition.y, PlayerInteractRectWidth, PlayerInteractRectHeight);		// インタラクトの判定を初期化
 
 	/* +++ アニメーション画像を読み込み +++ */
 	if (LoadDivGraph(PlayerAnimationPath, PlayerAnimationDivNum, PlayerAnimationDivX, PlayerAnimationDivY, PlayerAnimationSizeX, PlayerAnimationSizeY, playerAnimation) == -1)	// 読み込みに失敗したら
@@ -417,7 +417,7 @@ RECT Player::GenerateInteractCollision()
 		/* +++ 1方向なら +++ */
 
 		/* +++ プレイヤーの左側に中心座標を設定 +++ */
-		interactX = characterPosition.x - (PlayerInteractRextWidth / 2);
+		interactX = characterPosition.x - (PlayerInteractRectWidth / 2);
 		interactY = characterPosition.y;
 		break;
 	case 2:
@@ -425,34 +425,34 @@ RECT Player::GenerateInteractCollision()
 
 		/* +++ プレイヤーの下側に中心座標を設定 +++ */
 		interactX = characterPosition.x;
-		interactY = characterPosition.y + (PlayerInteractRextHeight / 2);
+		interactY = characterPosition.y + (PlayerInteractRectHeight / 2);
 		break;
 	case 3:
 		/* +++ 3方向なら +++ */
 
 		/* +++ プレイヤーの右側に中心座標を設定 +++ */
-		interactX = characterPosition.x + (PlayerInteractRextWidth / 2);
+		interactX = characterPosition.x + (PlayerInteractRectWidth / 2);
 		interactY = characterPosition.y;
 		break;
 	case 4:
 		/* +++ 4方向なら +++ */
 
 		/* +++ プレイヤーの左側に中心座標を設定 +++ */
-		interactX = characterPosition.x - (PlayerInteractRextWidth / 2);
+		interactX = characterPosition.x - (PlayerInteractRectWidth / 2);
 		interactY = characterPosition.y;
 		break;
 	case 6:
 		/* +++ 6方向なら +++ */
 
 		/* +++ プレイヤーの右側に中心座標を設定 +++ */
-		interactX = characterPosition.x + (PlayerInteractRextWidth / 2);
+		interactX = characterPosition.x + (PlayerInteractRectWidth / 2);
 		interactY = characterPosition.y;
 		break;
 	case 7:
 		/* +++71方向なら +++ */
 
 		/* +++ プレイヤーの左側に中心座標を設定 +++ */
-		interactX = characterPosition.x - (PlayerInteractRextWidth / 2);
+		interactX = characterPosition.x - (PlayerInteractRectWidth / 2);
 		interactY = characterPosition.y;
 		break;
 	case 8:
@@ -460,18 +460,18 @@ RECT Player::GenerateInteractCollision()
 
 		/* +++ プレイヤーの上側に中心座標を設定 +++ */
 		interactX = characterPosition.x;
-		interactY = characterPosition.y - (PlayerInteractRextHeight / 2);
+		interactY = characterPosition.y - (PlayerInteractRectHeight / 2);
 		break;
 	case 9:
 		/* +++ 9方向なら +++ */
 
 		/* +++ プレイヤーの右側に中心座標を設定 +++ */
-		interactX = characterPosition.x + (PlayerInteractRextWidth / 2);
+		interactX = characterPosition.x + (PlayerInteractRectWidth / 2);
 		interactY = characterPosition.y;
 		break;
 	}
 
-	collision = GetRectOnPoint(interactX, interactY, PlayerInteractRextWidth, PlayerInteractRextHeight);		// インタラクト判定を取得
+	collision = GetRectOnPoint(interactX, interactY, PlayerInteractRectWidth, PlayerInteractRectHeight);		// インタラクト判定を取得
 
 	return collision;	// 生成した判定を返す
 }
