@@ -37,6 +37,7 @@
     <ClCompile Include="source\gimmick\Gimmick.cpp" />
     <ClCompile Include="source\gimmick\GimmickManager.cpp" />
     <ClCompile Include="source\gimmick\GoalPoint.cpp" />
+    <ClCompile Include="source\gimmick\LinkageDoor.cpp" />
     <ClCompile Include="source\gimmick\NeedleFloor.cpp" />
     <ClCompile Include="source\gimmick\StartPoint.cpp" />
     <ClCompile Include="source\gimmick\Switch.cpp" />
@@ -79,6 +80,7 @@
     <ClInclude Include="source\gimmick\Gimmick.h" />
     <ClInclude Include="source\gimmick\GimmickManager.h" />
     <ClInclude Include="source\gimmick\GoalPoint.h" />
+    <ClInclude Include="source\gimmick\LinkageDoor.h" />
     <ClInclude Include="source\gimmick\NeedleFloor.h" />
     <ClInclude Include="source\gimmick\StartPoint.h" />
     <ClInclude Include="source\gimmick\Switch.h" />
